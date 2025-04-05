@@ -4,11 +4,9 @@ This repository contains the Protocol Buffer definitions for the Device Locator 
 
 ## Structure
 
-- `types/` - Common type definitions
-- `positions/` - Position-related service definitions
-- `gen/` - Generated code (do not edit)
-  - `go/` - Generated Go code
-  - `es/` - Generated TypeScript code
+- `proto/` - Protocol Buffer definitions
+- `go/` - Generated Go code
+- `es/` - Generated TypeScript code
 
 ## Development
 

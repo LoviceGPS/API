@@ -15,7 +15,7 @@ clean:
 
 # Update Go dependencies
 tidy:
-	go mod tidy
+	cd go && go mod tidy
 
 # Lint proto files
 lint:
@@ -27,7 +27,7 @@ format:
 
 # Show breaking changes
 breaking:
-	buf breaking --against 'https://gitlab.com/device-locator/apis.git'
+	buf breaking --against 'https://gitlab.com/device-locator/api.git'
 
 # Help command
 help:
