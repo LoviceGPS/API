@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file types/v1/device.proto.
  */
 export const file_types_v1_device: GenFile = /*@__PURE__*/
-  fileDesc("ChV0eXBlcy92MS9kZXZpY2UucHJvdG8SCHR5cGVzLnYxIiIKBkRldmljZRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJQpQBCgxjb20udHlwZXMudjFCC0RldmljZVByb3RvUAFaNmdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpcy9nZW4vZ28vdHlwZXMvdjE7dHlwZXN2MaICA1RYWKoCCFR5cGVzLlYxygIIVHlwZXNcVjHiAhRUeXBlc1xWMVxHUEJNZXRhZGF0YeoCCVR5cGVzOjpWMWIGcHJvdG8z");
+  fileDesc("ChV0eXBlcy92MS9kZXZpY2UucHJvdG8SCHR5cGVzLnYxIiIKBkRldmljZRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJQpMBCgxjb20udHlwZXMudjFCC0RldmljZVByb3RvUAFaNWdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dlbi9nby90eXBlcy92MTt0eXBlc3YxogIDVFhYqgIIVHlwZXMuVjHKAghUeXBlc1xWMeICFFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIJVHlwZXM6OlYxYgZwcm90bzM");
 
 /**
  * @generated from message types.v1.Device

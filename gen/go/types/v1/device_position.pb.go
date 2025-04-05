@@ -80,8 +80,8 @@ const file_types_v1_device_position_proto_rawDesc = "" +
 	"\x1etypes/v1/device_position.proto\x12\btypes.v1\x1a\x17types/v1/position.proto\"]\n" +
 	"\x0eDevicePosition\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12.\n" +
-	"\bposition\x18\x02 \x01(\v2\x12.types.v1.PositionR\bpositionB\x9c\x01\n" +
-	"\fcom.types.v1B\x13DevicePositionProtoP\x01Z6gitlab.com/device-locator/apis/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
+	"\bposition\x18\x02 \x01(\v2\x12.types.v1.PositionR\bpositionB\x9b\x01\n" +
+	"\fcom.types.v1B\x13DevicePositionProtoP\x01Z5gitlab.com/device-locator/api/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
 
 var (
 	file_types_v1_device_position_proto_rawDescOnce sync.Once

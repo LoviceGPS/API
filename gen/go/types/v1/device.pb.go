@@ -80,8 +80,8 @@ const file_types_v1_device_proto_rawDesc = "" +
 	"\x15types/v1/device.proto\x12\btypes.v1\",\n" +
 	"\x06Device\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04nameB\x94\x01\n" +
-	"\fcom.types.v1B\vDeviceProtoP\x01Z6gitlab.com/device-locator/apis/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
+	"\x04name\x18\x02 \x01(\tR\x04nameB\x93\x01\n" +
+	"\fcom.types.v1B\vDeviceProtoP\x01Z5gitlab.com/device-locator/api/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
 
 var (
 	file_types_v1_device_proto_rawDescOnce sync.Once

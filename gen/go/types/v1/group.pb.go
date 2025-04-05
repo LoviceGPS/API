@@ -98,9 +98,9 @@ const file_types_v1_group_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12$\n" +
-	"\x05users\x18\x04 \x03(\v2\x0e.types.v1.UserR\x05usersB\x93\x01\n" +
+	"\x05users\x18\x04 \x03(\v2\x0e.types.v1.UserR\x05usersB\x92\x01\n" +
 	"\fcom.types.v1B\n" +
-	"GroupProtoP\x01Z6gitlab.com/device-locator/apis/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
+	"GroupProtoP\x01Z5gitlab.com/device-locator/api/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
 
 var (
 	file_types_v1_group_proto_rawDescOnce sync.Once

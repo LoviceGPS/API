@@ -7,7 +7,7 @@
 package positionsv1
 
 import (
-	v1 "gitlab.com/device-locator/apis/gen/go/types/v1"
+	v1 "gitlab.com/device-locator/api/gen/go/types/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -321,8 +321,8 @@ const file_positions_v1_positions_proto_rawDesc = "" +
 	"\x10PositionsService\x12Z\n" +
 	"\rSendPositions\x12\".positions.v1.SendPositionsRequest\x1a#.positions.v1.SendPositionsResponse\"\x00\x12K\n" +
 	"\bGetGroup\x12\x1d.positions.v1.GetGroupRequest\x1a\x1e.positions.v1.GetGroupResponse\"\x00\x12f\n" +
-	"\x11GetGroupPositions\x12&.positions.v1.GetGroupPositionsRequest\x1a'.positions.v1.GetGroupPositionsResponse\"\x00B\xb3\x01\n" +
-	"\x10com.positions.v1B\x0ePositionsProtoP\x01Z>gitlab.com/device-locator/apis/gen/go/positions/v1;positionsv1\xa2\x02\x03PXX\xaa\x02\fPositions.V1\xca\x02\fPositions\\V1\xe2\x02\x18Positions\\V1\\GPBMetadata\xea\x02\rPositions::V1b\x06proto3"
+	"\x11GetGroupPositions\x12&.positions.v1.GetGroupPositionsRequest\x1a'.positions.v1.GetGroupPositionsResponse\"\x00B\xb2\x01\n" +
+	"\x10com.positions.v1B\x0ePositionsProtoP\x01Z=gitlab.com/device-locator/api/gen/go/positions/v1;positionsv1\xa2\x02\x03PXX\xaa\x02\fPositions.V1\xca\x02\fPositions\\V1\xe2\x02\x18Positions\\V1\\GPBMetadata\xea\x02\rPositions::V1b\x06proto3"
 
 var (
 	file_positions_v1_positions_proto_rawDescOnce sync.Once

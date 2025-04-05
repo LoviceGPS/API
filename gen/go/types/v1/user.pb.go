@@ -99,8 +99,8 @@ const file_types_v1_user_proto_rawDesc = "" +
 	"\n" +
 	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tlast_name\x18\x03 \x01(\tR\blastName\x12*\n" +
-	"\adevices\x18\x04 \x03(\v2\x10.types.v1.DeviceR\adevicesB\x92\x01\n" +
-	"\fcom.types.v1B\tUserProtoP\x01Z6gitlab.com/device-locator/apis/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
+	"\adevices\x18\x04 \x03(\v2\x10.types.v1.DeviceR\adevicesB\x91\x01\n" +
+	"\fcom.types.v1B\tUserProtoP\x01Z5gitlab.com/device-locator/api/gen/go/types/v1;typesv1\xa2\x02\x03TXX\xaa\x02\bTypes.V1\xca\x02\bTypes\\V1\xe2\x02\x14Types\\V1\\GPBMetadata\xea\x02\tTypes::V1b\x06proto3"
 
 var (
 	file_types_v1_user_proto_rawDescOnce sync.Once
