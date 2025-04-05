@@ -1,4 +1,4 @@
-# Device Locator APIs
+# Device Locator (lovice) APIs
 
 This repository contains the Protocol Buffer definitions for the Device Locator service.
 

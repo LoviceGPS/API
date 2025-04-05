@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package lovice.types.v1;
+
+message Device {
+  string id = 1;
+  string name = 2;
+}

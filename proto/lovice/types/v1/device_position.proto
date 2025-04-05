@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package lovice.types.v1;
+
+import "lovice/types/v1/position.proto";
+
+message DevicePosition {
+  string device_id = 1;
+  Position position = 2;
+}

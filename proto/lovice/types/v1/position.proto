@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package lovice.types.v1;
+
+message Position {
+  double latitude = 1;
+  double longitude = 2;
+  double altitude = 3;
+  double speed = 4;
+  double heading = 5;
+}
