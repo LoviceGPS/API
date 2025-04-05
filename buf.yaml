@@ -1,0 +1,9 @@
+version: v2
+name: buf.build/device-locator/device-locator 
+deps:
+  - buf.build/googleapis/googleapis
+  - buf.build/grpc-ecosystem/grpc-gateway
+lint:
+  use:
+    - STANDARD
+  disallow_comment_ignores: true

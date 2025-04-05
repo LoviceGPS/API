@@ -1,0 +1,15 @@
+version: v2
+clean: true
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: "gitlab.com/device-locator/apis/gen/go"
+plugins:
+  - remote: buf.build/protocolbuffers/go
+    out: ./gen/go
+  - remote: buf.build/connectrpc/go
+    out: ./gen/go
+  - remote: buf.build/bufbuild/es
+    out: ./gen/es
+    opt: target=ts

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package types.v1;
+
+import "types/v1/device.proto";
+
+message User {
+  string id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  repeated Device devices = 4;
+}
