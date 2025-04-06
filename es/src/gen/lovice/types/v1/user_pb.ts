@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/user.proto.
  */
 export const file_lovice_types_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("Chpsb3ZpY2UvdHlwZXMvdjEvdXNlci5wcm90bxIPbG92aWNlLnR5cGVzLnYxImMKBFVzZXISCgoCaWQYASABKAkSEgoKZmlyc3RfbmFtZRgCIAEoCRIRCglsYXN0X25hbWUYAyABKAkSKAoHZGV2aWNlcxgEIAMoCzIXLmxvdmljZS50eXBlcy52MS5EZXZpY2VCvAEKE2NvbS5sb3ZpY2UudHlwZXMudjFCCVVzZXJQcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device]);
+  fileDesc("Chpsb3ZpY2UvdHlwZXMvdjEvdXNlci5wcm90bxIPbG92aWNlLnR5cGVzLnYxInYKBFVzZXISCgoCaWQYASABKAkSEgoKZmlyc3RfbmFtZRgCIAEoCRIRCglsYXN0X25hbWUYAyABKAkSKAoHZGV2aWNlcxgEIAMoCzIXLmxvdmljZS50eXBlcy52MS5EZXZpY2USEQoJZ3JvdXBfaWRzGAUgAygJQrwBChNjb20ubG92aWNlLnR5cGVzLnYxQglVc2VyUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw", [file_lovice_types_v1_device]);
 
 /**
  * @generated from message lovice.types.v1.User
@@ -37,6 +37,11 @@ export type User = Message<"lovice.types.v1.User"> & {
    * @generated from field: repeated lovice.types.v1.Device devices = 4;
    */
   devices: Device[];
+
+  /**
+   * @generated from field: repeated string group_ids = 5;
+   */
+  groupIds: string[];
 };
 
 /**

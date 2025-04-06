@@ -27,6 +27,7 @@ type User struct {
 	FirstName     string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
 	LastName      string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
 	Devices       []*Device              `protobuf:"bytes,4,rep,name=devices,proto3" json:"devices,omitempty"`
+	GroupIds      []string               `protobuf:"bytes,5,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -89,17 +90,25 @@ func (x *User) GetDevices() []*Device {
 	return nil
 }
 
+func (x *User) GetGroupIds() []string {
+	if x != nil {
+		return x.GroupIds
+	}
+	return nil
+}
+
 var File_lovice_types_v1_user_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\x1a\x1clovice/types/v1/device.proto\"\x85\x01\n" +
+	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\x1a\x1clovice/types/v1/device.proto\"\xa2\x01\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
 	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tlast_name\x18\x03 \x01(\tR\blastName\x121\n" +
-	"\adevices\x18\x04 \x03(\v2\x17.lovice.types.v1.DeviceR\adevicesB\xbc\x01\n" +
+	"\adevices\x18\x04 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\x12\x1b\n" +
+	"\tgroup_ids\x18\x05 \x03(\tR\bgroupIdsB\xbc\x01\n" +
 	"\x13com.lovice.types.v1B\tUserProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (

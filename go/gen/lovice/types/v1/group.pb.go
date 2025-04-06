@@ -26,7 +26,7 @@ type Group struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
-	Users         []*User                `protobuf:"bytes,4,rep,name=users,proto3" json:"users,omitempty"`
+	UserIds       []string               `protobuf:"bytes,4,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -82,9 +82,9 @@ func (x *Group) GetDescription() string {
 	return ""
 }
 
-func (x *Group) GetUsers() []*User {
+func (x *Group) GetUserIds() []string {
 	if x != nil {
-		return x.Users
+		return x.UserIds
 	}
 	return nil
 }
@@ -93,12 +93,12 @@ var File_lovice_types_v1_group_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_group_proto_rawDesc = "" +
 	"\n" +
-	"\x1blovice/types/v1/group.proto\x12\x0flovice.types.v1\x1a\x1alovice/types/v1/user.proto\"z\n" +
+	"\x1blovice/types/v1/group.proto\x12\x0flovice.types.v1\"h\n" +
 	"\x05Group\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12+\n" +
-	"\x05users\x18\x04 \x03(\v2\x15.lovice.types.v1.UserR\x05usersB\xbd\x01\n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x19\n" +
+	"\buser_ids\x18\x04 \x03(\tR\auserIdsB\xbd\x01\n" +
 	"\x13com.lovice.types.v1B\n" +
 	"GroupProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
@@ -117,15 +117,13 @@ func file_lovice_types_v1_group_proto_rawDescGZIP() []byte {
 var file_lovice_types_v1_group_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_lovice_types_v1_group_proto_goTypes = []any{
 	(*Group)(nil), // 0: lovice.types.v1.Group
-	(*User)(nil),  // 1: lovice.types.v1.User
 }
 var file_lovice_types_v1_group_proto_depIdxs = []int32{
-	1, // 0: lovice.types.v1.Group.users:type_name -> lovice.types.v1.User
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	0, // [0:0] is the sub-list for method output_type
+	0, // [0:0] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_lovice_types_v1_group_proto_init() }
@@ -133,7 +131,6 @@ func file_lovice_types_v1_group_proto_init() {
 	if File_lovice_types_v1_group_proto != nil {
 		return
 	}
-	file_lovice_types_v1_user_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

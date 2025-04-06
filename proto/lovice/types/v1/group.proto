@@ -2,11 +2,9 @@ syntax = "proto3";
 
 package lovice.types.v1;
 
-import "lovice/types/v1/user.proto";
-
 message Group {
   string id = 1;
   string name = 2;
   string description = 3;
-  repeated User users = 4;
+  repeated string user_ids = 4;
 }

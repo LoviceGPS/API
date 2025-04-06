@@ -4,15 +4,13 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv1";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv1";
-import type { User } from "./user_pb";
-import { file_lovice_types_v1_user } from "./user_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file lovice/types/v1/group.proto.
  */
 export const file_lovice_types_v1_group: GenFile = /*@__PURE__*/
-  fileDesc("Chtsb3ZpY2UvdHlwZXMvdjEvZ3JvdXAucHJvdG8SD2xvdmljZS50eXBlcy52MSJcCgVHcm91cBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEiQKBXVzZXJzGAQgAygLMhUubG92aWNlLnR5cGVzLnYxLlVzZXJCvQEKE2NvbS5sb3ZpY2UudHlwZXMudjFCCkdyb3VwUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw", [file_lovice_types_v1_user]);
+  fileDesc("Chtsb3ZpY2UvdHlwZXMvdjEvZ3JvdXAucHJvdG8SD2xvdmljZS50eXBlcy52MSJICgVHcm91cBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhAKCHVzZXJfaWRzGAQgAygJQr0BChNjb20ubG92aWNlLnR5cGVzLnYxQgpHcm91cFByb3RvUAFaPGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvdHlwZXMvdjE7dHlwZXN2MaICA0xUWKoCD0xvdmljZS5UeXBlcy5WMcoCD0xvdmljZVxUeXBlc1xWMeICG0xvdmljZVxUeXBlc1xWMVxHUEJNZXRhZGF0YeoCEUxvdmljZTo6VHlwZXM6OlYxYgZwcm90bzM");
 
 /**
  * @generated from message lovice.types.v1.Group
@@ -34,9 +32,9 @@ export type Group = Message<"lovice.types.v1.Group"> & {
   description: string;
 
   /**
-   * @generated from field: repeated lovice.types.v1.User users = 4;
+   * @generated from field: repeated string user_ids = 4;
    */
-  users: User[];
+  userIds: string[];
 };
 
 /**
