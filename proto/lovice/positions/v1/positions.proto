@@ -52,5 +52,5 @@ message GetLatestGroupPositionsRequest {
 // Response message for getting positions for a group
 message GetLatestGroupPositionsResponse {
   string positions_hash = 1; // Used to check if the positions have changed
-  types.v1.DevicePositions positions = 2;
+  types.v1.DevicePositionsList positions = 2;
 }

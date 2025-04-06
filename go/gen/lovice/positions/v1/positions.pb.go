@@ -273,9 +273,9 @@ func (x *GetLatestGroupPositionsRequest) GetGroupId() string {
 
 // Response message for getting positions for a group
 type GetLatestGroupPositionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PositionsHash string                 `protobuf:"bytes,1,opt,name=positions_hash,json=positionsHash,proto3" json:"positions_hash,omitempty"` // Used to check if the positions have changed
-	Positions     *v1.DevicePositions    `protobuf:"bytes,2,opt,name=positions,proto3" json:"positions,omitempty"`
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	PositionsHash string                  `protobuf:"bytes,1,opt,name=positions_hash,json=positionsHash,proto3" json:"positions_hash,omitempty"` // Used to check if the positions have changed
+	Positions     *v1.DevicePositionsList `protobuf:"bytes,2,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -317,7 +317,7 @@ func (x *GetLatestGroupPositionsResponse) GetPositionsHash() string {
 	return ""
 }
 
-func (x *GetLatestGroupPositionsResponse) GetPositions() *v1.DevicePositions {
+func (x *GetLatestGroupPositionsResponse) GetPositions() *v1.DevicePositionsList {
 	if x != nil {
 		return x.Positions
 	}
@@ -341,10 +341,10 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x05users\x18\x02 \x03(\v2\x15.lovice.types.v1.UserR\x05users\x121\n" +
 	"\adevices\x18\x03 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\";\n" +
 	"\x1eGetLatestGroupPositionsRequest\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\x88\x01\n" +
+	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\x8c\x01\n" +
 	"\x1fGetLatestGroupPositionsResponse\x12%\n" +
-	"\x0epositions_hash\x18\x01 \x01(\tR\rpositionsHash\x12>\n" +
-	"\tpositions\x18\x02 \x01(\v2 .lovice.types.v1.DevicePositionsR\tpositions2\xe0\x02\n" +
+	"\x0epositions_hash\x18\x01 \x01(\tR\rpositionsHash\x12B\n" +
+	"\tpositions\x18\x02 \x01(\v2$.lovice.types.v1.DevicePositionsListR\tpositions2\xe0\x02\n" +
 	"\x10PositionsService\x12h\n" +
 	"\rSendPositions\x12).lovice.positions.v1.SendPositionsRequest\x1a*.lovice.positions.v1.SendPositionsResponse\"\x00\x12Y\n" +
 	"\bGetGroup\x12$.lovice.positions.v1.GetGroupRequest\x1a%.lovice.positions.v1.GetGroupResponse\"\x00\x12\x86\x01\n" +
@@ -375,24 +375,25 @@ var file_lovice_positions_v1_positions_proto_goTypes = []any{
 	(*v1.Group)(nil),                        // 7: lovice.types.v1.Group
 	(*v1.User)(nil),                         // 8: lovice.types.v1.User
 	(*v1.Device)(nil),                       // 9: lovice.types.v1.Device
+	(*v1.DevicePositionsList)(nil),          // 10: lovice.types.v1.DevicePositionsList
 }
 var file_lovice_positions_v1_positions_proto_depIdxs = []int32{
-	6, // 0: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositions
-	7, // 1: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
-	8, // 2: lovice.positions.v1.GetGroupResponse.users:type_name -> lovice.types.v1.User
-	9, // 3: lovice.positions.v1.GetGroupResponse.devices:type_name -> lovice.types.v1.Device
-	6, // 4: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.DevicePositions
-	0, // 5: lovice.positions.v1.PositionsService.SendPositions:input_type -> lovice.positions.v1.SendPositionsRequest
-	2, // 6: lovice.positions.v1.PositionsService.GetGroup:input_type -> lovice.positions.v1.GetGroupRequest
-	4, // 7: lovice.positions.v1.PositionsService.GetLatestGroupPositions:input_type -> lovice.positions.v1.GetLatestGroupPositionsRequest
-	1, // 8: lovice.positions.v1.PositionsService.SendPositions:output_type -> lovice.positions.v1.SendPositionsResponse
-	3, // 9: lovice.positions.v1.PositionsService.GetGroup:output_type -> lovice.positions.v1.GetGroupResponse
-	5, // 10: lovice.positions.v1.PositionsService.GetLatestGroupPositions:output_type -> lovice.positions.v1.GetLatestGroupPositionsResponse
-	8, // [8:11] is the sub-list for method output_type
-	5, // [5:8] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	6,  // 0: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositions
+	7,  // 1: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
+	8,  // 2: lovice.positions.v1.GetGroupResponse.users:type_name -> lovice.types.v1.User
+	9,  // 3: lovice.positions.v1.GetGroupResponse.devices:type_name -> lovice.types.v1.Device
+	10, // 4: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.DevicePositionsList
+	0,  // 5: lovice.positions.v1.PositionsService.SendPositions:input_type -> lovice.positions.v1.SendPositionsRequest
+	2,  // 6: lovice.positions.v1.PositionsService.GetGroup:input_type -> lovice.positions.v1.GetGroupRequest
+	4,  // 7: lovice.positions.v1.PositionsService.GetLatestGroupPositions:input_type -> lovice.positions.v1.GetLatestGroupPositionsRequest
+	1,  // 8: lovice.positions.v1.PositionsService.SendPositions:output_type -> lovice.positions.v1.SendPositionsResponse
+	3,  // 9: lovice.positions.v1.PositionsService.GetGroup:output_type -> lovice.positions.v1.GetGroupResponse
+	5,  // 10: lovice.positions.v1.PositionsService.GetLatestGroupPositions:output_type -> lovice.positions.v1.GetLatestGroupPositionsResponse
+	8,  // [8:11] is the sub-list for method output_type
+	5,  // [5:8] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_lovice_positions_v1_positions_proto_init() }

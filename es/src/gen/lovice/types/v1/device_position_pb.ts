@@ -12,29 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/device_position.proto.
  */
 export const file_lovice_types_v1_device_position: GenFile = /*@__PURE__*/
-  fileDesc("CiVsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlX3Bvc2l0aW9uLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiUAoORGV2aWNlUG9zaXRpb24SEQoJZGV2aWNlX2lkGAEgASgJEisKCHBvc2l0aW9uGAIgASgLMhkubG92aWNlLnR5cGVzLnYxLlBvc2l0aW9uIlIKD0RldmljZVBvc2l0aW9ucxIRCglkZXZpY2VfaWQYASABKAkSLAoJcG9zaXRpb25zGAIgAygLMhkubG92aWNlLnR5cGVzLnYxLlBvc2l0aW9uQsYBChNjb20ubG92aWNlLnR5cGVzLnYxQhNEZXZpY2VQb3NpdGlvblByb3RvUAFaPGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvdHlwZXMvdjE7dHlwZXN2MaICA0xUWKoCD0xvdmljZS5UeXBlcy5WMcoCD0xvdmljZVxUeXBlc1xWMeICG0xvdmljZVxUeXBlc1xWMVxHUEJNZXRhZGF0YeoCEUxvdmljZTo6VHlwZXM6OlYxYgZwcm90bzM", [file_lovice_types_v1_position]);
-
-/**
- * @generated from message lovice.types.v1.DevicePosition
- */
-export type DevicePosition = Message<"lovice.types.v1.DevicePosition"> & {
-  /**
-   * @generated from field: string device_id = 1;
-   */
-  deviceId: string;
-
-  /**
-   * @generated from field: lovice.types.v1.Position position = 2;
-   */
-  position?: Position;
-};
-
-/**
- * Describes the message lovice.types.v1.DevicePosition.
- * Use `create(DevicePositionSchema)` to create a new message.
- */
-export const DevicePositionSchema: GenMessage<DevicePosition> = /*@__PURE__*/
-  messageDesc(file_lovice_types_v1_device_position, 0);
+  fileDesc("CiVsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlX3Bvc2l0aW9uLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiUgoPRGV2aWNlUG9zaXRpb25zEhEKCWRldmljZV9pZBgBIAEoCRIsCglwb3NpdGlvbnMYAiADKAsyGS5sb3ZpY2UudHlwZXMudjEuUG9zaXRpb24iUQoTRGV2aWNlUG9zaXRpb25zTGlzdBI6ChBkZXZpY2VfcG9zaXRpb25zGAEgAygLMiAubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9uc0LGAQoTY29tLmxvdmljZS50eXBlcy52MUITRGV2aWNlUG9zaXRpb25Qcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_lovice_types_v1_position]);
 
 /**
  * @generated from message lovice.types.v1.DevicePositions
@@ -56,5 +34,25 @@ export type DevicePositions = Message<"lovice.types.v1.DevicePositions"> & {
  * Use `create(DevicePositionsSchema)` to create a new message.
  */
 export const DevicePositionsSchema: GenMessage<DevicePositions> = /*@__PURE__*/
+  messageDesc(file_lovice_types_v1_device_position, 0);
+
+/**
+ * List of device positions
+ * Generally used for when multiple devices are in the same group
+ *
+ * @generated from message lovice.types.v1.DevicePositionsList
+ */
+export type DevicePositionsList = Message<"lovice.types.v1.DevicePositionsList"> & {
+  /**
+   * @generated from field: repeated lovice.types.v1.DevicePositions device_positions = 1;
+   */
+  devicePositions: DevicePositions[];
+};
+
+/**
+ * Describes the message lovice.types.v1.DevicePositionsList.
+ * Use `create(DevicePositionsListSchema)` to create a new message.
+ */
+export const DevicePositionsListSchema: GenMessage<DevicePositionsList> = /*@__PURE__*/
   messageDesc(file_lovice_types_v1_device_position, 1);
 
