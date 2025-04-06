@@ -10,5 +10,6 @@ message DevicePosition {
 }
 
 message DevicePositionList {
-  repeated DevicePosition positions = 1;
+  string device_id = 1;
+  repeated Position positions = 2;
 }

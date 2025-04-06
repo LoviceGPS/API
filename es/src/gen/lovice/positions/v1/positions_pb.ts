@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/positions/v1/positions.proto.
  */
 export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
-  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJOChRTZW5kUG9zaXRpb25zUmVxdWVzdBI2Cglwb3NpdGlvbnMYASABKAsyIy5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25MaXN0IjkKFVNlbmRQb3NpdGlvbnNSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIjkKEEdldEdyb3VwUmVzcG9uc2USJQoFZ3JvdXAYASABKAsyFi5sb3ZpY2UudHlwZXMudjEuR3JvdXAiLAoYR2V0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIlMKGUdldEdyb3VwUG9zaXRpb25zUmVzcG9uc2USNgoJcG9zaXRpb25zGAEgASgLMiMubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9uTGlzdDLNAgoQUG9zaXRpb25zU2VydmljZRJoCg1TZW5kUG9zaXRpb25zEikubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVxdWVzdBoqLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1Jlc3BvbnNlIgASWQoIR2V0R3JvdXASJC5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVxdWVzdBolLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBSZXNwb25zZSIAEnQKEUdldEdyb3VwUG9zaXRpb25zEi0ubG92aWNlLnBvc2l0aW9ucy52MS5HZXRHcm91cFBvc2l0aW9uc1JlcXVlc3QaLi5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUG9zaXRpb25zUmVzcG9uc2UiAELdAQoXY29tLmxvdmljZS5wb3NpdGlvbnMudjFCDlBvc2l0aW9uc1Byb3RvUAFaRGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvcG9zaXRpb25zL3YxO3Bvc2l0aW9uc3YxogIDTFBYqgITTG92aWNlLlBvc2l0aW9ucy5WMcoCE0xvdmljZVxQb3NpdGlvbnNcVjHiAh9Mb3ZpY2VcUG9zaXRpb25zXFYxXEdQQk1ldGFkYXRh6gIVTG92aWNlOjpQb3NpdGlvbnM6OlYxYgZwcm90bzM", [file_lovice_types_v1_device_position, file_lovice_types_v1_group]);
+  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJOChRTZW5kUG9zaXRpb25zUmVxdWVzdBI2Cglwb3NpdGlvbnMYASABKAsyIy5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25MaXN0IjkKFVNlbmRQb3NpdGlvbnNSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIjkKEEdldEdyb3VwUmVzcG9uc2USJQoFZ3JvdXAYASABKAsyFi5sb3ZpY2UudHlwZXMudjEuR3JvdXAiMgoeR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJInEKH0dldExhdGVzdEdyb3VwUG9zaXRpb25zUmVzcG9uc2USFgoOcG9zaXRpb25zX2hhc2gYASABKAkSNgoJcG9zaXRpb25zGAIgASgLMiMubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9uTGlzdDLgAgoQUG9zaXRpb25zU2VydmljZRJoCg1TZW5kUG9zaXRpb25zEikubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVxdWVzdBoqLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1Jlc3BvbnNlIgASWQoIR2V0R3JvdXASJC5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVxdWVzdBolLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBSZXNwb25zZSIAEoYBChdHZXRMYXRlc3RHcm91cFBvc2l0aW9ucxIzLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0GjQubG92aWNlLnBvc2l0aW9ucy52MS5HZXRMYXRlc3RHcm91cFBvc2l0aW9uc1Jlc3BvbnNlIgBC3QEKF2NvbS5sb3ZpY2UucG9zaXRpb25zLnYxQg5Qb3NpdGlvbnNQcm90b1ABWkRnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3Bvc2l0aW9ucy92MTtwb3NpdGlvbnN2MaICA0xQWKoCE0xvdmljZS5Qb3NpdGlvbnMuVjHKAhNMb3ZpY2VcUG9zaXRpb25zXFYx4gIfTG92aWNlXFBvc2l0aW9uc1xWMVxHUEJNZXRhZGF0YeoCFUxvdmljZTo6UG9zaXRpb25zOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device_position, file_lovice_types_v1_group]);
 
 /**
  * Request message for sending multiple device positions
@@ -100,9 +100,9 @@ export const GetGroupResponseSchema: GenMessage<GetGroupResponse> = /*@__PURE__*
 /**
  * Request message for getting positions for a group
  *
- * @generated from message lovice.positions.v1.GetGroupPositionsRequest
+ * @generated from message lovice.positions.v1.GetLatestGroupPositionsRequest
  */
-export type GetGroupPositionsRequest = Message<"lovice.positions.v1.GetGroupPositionsRequest"> & {
+export type GetLatestGroupPositionsRequest = Message<"lovice.positions.v1.GetLatestGroupPositionsRequest"> & {
   /**
    * @generated from field: string group_id = 1;
    */
@@ -110,29 +110,36 @@ export type GetGroupPositionsRequest = Message<"lovice.positions.v1.GetGroupPosi
 };
 
 /**
- * Describes the message lovice.positions.v1.GetGroupPositionsRequest.
- * Use `create(GetGroupPositionsRequestSchema)` to create a new message.
+ * Describes the message lovice.positions.v1.GetLatestGroupPositionsRequest.
+ * Use `create(GetLatestGroupPositionsRequestSchema)` to create a new message.
  */
-export const GetGroupPositionsRequestSchema: GenMessage<GetGroupPositionsRequest> = /*@__PURE__*/
+export const GetLatestGroupPositionsRequestSchema: GenMessage<GetLatestGroupPositionsRequest> = /*@__PURE__*/
   messageDesc(file_lovice_positions_v1_positions, 4);
 
 /**
  * Response message for getting positions for a group
  *
- * @generated from message lovice.positions.v1.GetGroupPositionsResponse
+ * @generated from message lovice.positions.v1.GetLatestGroupPositionsResponse
  */
-export type GetGroupPositionsResponse = Message<"lovice.positions.v1.GetGroupPositionsResponse"> & {
+export type GetLatestGroupPositionsResponse = Message<"lovice.positions.v1.GetLatestGroupPositionsResponse"> & {
   /**
-   * @generated from field: lovice.types.v1.DevicePositionList positions = 1;
+   * Used to check if the positions have changed
+   *
+   * @generated from field: string positions_hash = 1;
+   */
+  positionsHash: string;
+
+  /**
+   * @generated from field: lovice.types.v1.DevicePositionList positions = 2;
    */
   positions?: DevicePositionList;
 };
 
 /**
- * Describes the message lovice.positions.v1.GetGroupPositionsResponse.
- * Use `create(GetGroupPositionsResponseSchema)` to create a new message.
+ * Describes the message lovice.positions.v1.GetLatestGroupPositionsResponse.
+ * Use `create(GetLatestGroupPositionsResponseSchema)` to create a new message.
  */
-export const GetGroupPositionsResponseSchema: GenMessage<GetGroupPositionsResponse> = /*@__PURE__*/
+export const GetLatestGroupPositionsResponseSchema: GenMessage<GetLatestGroupPositionsResponse> = /*@__PURE__*/
   messageDesc(file_lovice_positions_v1_positions, 5);
 
 /**
@@ -166,12 +173,12 @@ export const PositionsService: GenService<{
    * Get positions for a group
    * Use GetGroup to get user data and relate it to the positions
    *
-   * @generated from rpc lovice.positions.v1.PositionsService.GetGroupPositions
+   * @generated from rpc lovice.positions.v1.PositionsService.GetLatestGroupPositions
    */
-  getGroupPositions: {
+  getLatestGroupPositions: {
     methodKind: "unary";
-    input: typeof GetGroupPositionsRequestSchema;
-    output: typeof GetGroupPositionsResponseSchema;
+    input: typeof GetLatestGroupPositionsRequestSchema;
+    output: typeof GetLatestGroupPositionsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_lovice_positions_v1_positions, 0);

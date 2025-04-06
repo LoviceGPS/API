@@ -211,27 +211,27 @@ func (x *GetGroupResponse) GetGroup() *v1.Group {
 }
 
 // Request message for getting positions for a group
-type GetGroupPositionsRequest struct {
+type GetLatestGroupPositionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	GroupId       string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetGroupPositionsRequest) Reset() {
-	*x = GetGroupPositionsRequest{}
+func (x *GetLatestGroupPositionsRequest) Reset() {
+	*x = GetLatestGroupPositionsRequest{}
 	mi := &file_lovice_positions_v1_positions_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetGroupPositionsRequest) String() string {
+func (x *GetLatestGroupPositionsRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetGroupPositionsRequest) ProtoMessage() {}
+func (*GetLatestGroupPositionsRequest) ProtoMessage() {}
 
-func (x *GetGroupPositionsRequest) ProtoReflect() protoreflect.Message {
+func (x *GetLatestGroupPositionsRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_lovice_positions_v1_positions_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -243,12 +243,12 @@ func (x *GetGroupPositionsRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetGroupPositionsRequest.ProtoReflect.Descriptor instead.
-func (*GetGroupPositionsRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use GetLatestGroupPositionsRequest.ProtoReflect.Descriptor instead.
+func (*GetLatestGroupPositionsRequest) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *GetGroupPositionsRequest) GetGroupId() string {
+func (x *GetLatestGroupPositionsRequest) GetGroupId() string {
 	if x != nil {
 		return x.GroupId
 	}
@@ -256,27 +256,28 @@ func (x *GetGroupPositionsRequest) GetGroupId() string {
 }
 
 // Response message for getting positions for a group
-type GetGroupPositionsResponse struct {
+type GetLatestGroupPositionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     *v1.DevicePositionList `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
+	PositionsHash string                 `protobuf:"bytes,1,opt,name=positions_hash,json=positionsHash,proto3" json:"positions_hash,omitempty"` // Used to check if the positions have changed
+	Positions     *v1.DevicePositionList `protobuf:"bytes,2,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetGroupPositionsResponse) Reset() {
-	*x = GetGroupPositionsResponse{}
+func (x *GetLatestGroupPositionsResponse) Reset() {
+	*x = GetLatestGroupPositionsResponse{}
 	mi := &file_lovice_positions_v1_positions_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetGroupPositionsResponse) String() string {
+func (x *GetLatestGroupPositionsResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetGroupPositionsResponse) ProtoMessage() {}
+func (*GetLatestGroupPositionsResponse) ProtoMessage() {}
 
-func (x *GetGroupPositionsResponse) ProtoReflect() protoreflect.Message {
+func (x *GetLatestGroupPositionsResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_lovice_positions_v1_positions_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -288,12 +289,19 @@ func (x *GetGroupPositionsResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetGroupPositionsResponse.ProtoReflect.Descriptor instead.
-func (*GetGroupPositionsResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use GetLatestGroupPositionsResponse.ProtoReflect.Descriptor instead.
+func (*GetLatestGroupPositionsResponse) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *GetGroupPositionsResponse) GetPositions() *v1.DevicePositionList {
+func (x *GetLatestGroupPositionsResponse) GetPositionsHash() string {
+	if x != nil {
+		return x.PositionsHash
+	}
+	return ""
+}
+
+func (x *GetLatestGroupPositionsResponse) GetPositions() *v1.DevicePositionList {
 	if x != nil {
 		return x.Positions
 	}
@@ -313,15 +321,16 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x0fGetGroupRequest\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"@\n" +
 	"\x10GetGroupResponse\x12,\n" +
-	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\"5\n" +
-	"\x18GetGroupPositionsRequest\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"^\n" +
-	"\x19GetGroupPositionsResponse\x12A\n" +
-	"\tpositions\x18\x01 \x01(\v2#.lovice.types.v1.DevicePositionListR\tpositions2\xcd\x02\n" +
+	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\";\n" +
+	"\x1eGetLatestGroupPositionsRequest\x12\x19\n" +
+	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\x8b\x01\n" +
+	"\x1fGetLatestGroupPositionsResponse\x12%\n" +
+	"\x0epositions_hash\x18\x01 \x01(\tR\rpositionsHash\x12A\n" +
+	"\tpositions\x18\x02 \x01(\v2#.lovice.types.v1.DevicePositionListR\tpositions2\xe0\x02\n" +
 	"\x10PositionsService\x12h\n" +
 	"\rSendPositions\x12).lovice.positions.v1.SendPositionsRequest\x1a*.lovice.positions.v1.SendPositionsResponse\"\x00\x12Y\n" +
-	"\bGetGroup\x12$.lovice.positions.v1.GetGroupRequest\x1a%.lovice.positions.v1.GetGroupResponse\"\x00\x12t\n" +
-	"\x11GetGroupPositions\x12-.lovice.positions.v1.GetGroupPositionsRequest\x1a..lovice.positions.v1.GetGroupPositionsResponse\"\x00B\xdd\x01\n" +
+	"\bGetGroup\x12$.lovice.positions.v1.GetGroupRequest\x1a%.lovice.positions.v1.GetGroupResponse\"\x00\x12\x86\x01\n" +
+	"\x17GetLatestGroupPositions\x123.lovice.positions.v1.GetLatestGroupPositionsRequest\x1a4.lovice.positions.v1.GetLatestGroupPositionsResponse\"\x00B\xdd\x01\n" +
 	"\x17com.lovice.positions.v1B\x0ePositionsProtoP\x01ZDgitlab.com/device-locator/api/go/gen/lovice/positions/v1;positionsv1\xa2\x02\x03LPX\xaa\x02\x13Lovice.Positions.V1\xca\x02\x13Lovice\\Positions\\V1\xe2\x02\x1fLovice\\Positions\\V1\\GPBMetadata\xea\x02\x15Lovice::Positions::V1b\x06proto3"
 
 var (
@@ -338,25 +347,25 @@ func file_lovice_positions_v1_positions_proto_rawDescGZIP() []byte {
 
 var file_lovice_positions_v1_positions_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_lovice_positions_v1_positions_proto_goTypes = []any{
-	(*SendPositionsRequest)(nil),      // 0: lovice.positions.v1.SendPositionsRequest
-	(*SendPositionsResponse)(nil),     // 1: lovice.positions.v1.SendPositionsResponse
-	(*GetGroupRequest)(nil),           // 2: lovice.positions.v1.GetGroupRequest
-	(*GetGroupResponse)(nil),          // 3: lovice.positions.v1.GetGroupResponse
-	(*GetGroupPositionsRequest)(nil),  // 4: lovice.positions.v1.GetGroupPositionsRequest
-	(*GetGroupPositionsResponse)(nil), // 5: lovice.positions.v1.GetGroupPositionsResponse
-	(*v1.DevicePositionList)(nil),     // 6: lovice.types.v1.DevicePositionList
-	(*v1.Group)(nil),                  // 7: lovice.types.v1.Group
+	(*SendPositionsRequest)(nil),            // 0: lovice.positions.v1.SendPositionsRequest
+	(*SendPositionsResponse)(nil),           // 1: lovice.positions.v1.SendPositionsResponse
+	(*GetGroupRequest)(nil),                 // 2: lovice.positions.v1.GetGroupRequest
+	(*GetGroupResponse)(nil),                // 3: lovice.positions.v1.GetGroupResponse
+	(*GetLatestGroupPositionsRequest)(nil),  // 4: lovice.positions.v1.GetLatestGroupPositionsRequest
+	(*GetLatestGroupPositionsResponse)(nil), // 5: lovice.positions.v1.GetLatestGroupPositionsResponse
+	(*v1.DevicePositionList)(nil),           // 6: lovice.types.v1.DevicePositionList
+	(*v1.Group)(nil),                        // 7: lovice.types.v1.Group
 }
 var file_lovice_positions_v1_positions_proto_depIdxs = []int32{
 	6, // 0: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositionList
 	7, // 1: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
-	6, // 2: lovice.positions.v1.GetGroupPositionsResponse.positions:type_name -> lovice.types.v1.DevicePositionList
+	6, // 2: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.DevicePositionList
 	0, // 3: lovice.positions.v1.PositionsService.SendPositions:input_type -> lovice.positions.v1.SendPositionsRequest
 	2, // 4: lovice.positions.v1.PositionsService.GetGroup:input_type -> lovice.positions.v1.GetGroupRequest
-	4, // 5: lovice.positions.v1.PositionsService.GetGroupPositions:input_type -> lovice.positions.v1.GetGroupPositionsRequest
+	4, // 5: lovice.positions.v1.PositionsService.GetLatestGroupPositions:input_type -> lovice.positions.v1.GetLatestGroupPositionsRequest
 	1, // 6: lovice.positions.v1.PositionsService.SendPositions:output_type -> lovice.positions.v1.SendPositionsResponse
 	3, // 7: lovice.positions.v1.PositionsService.GetGroup:output_type -> lovice.positions.v1.GetGroupResponse
-	5, // 8: lovice.positions.v1.PositionsService.GetGroupPositions:output_type -> lovice.positions.v1.GetGroupPositionsResponse
+	5, // 8: lovice.positions.v1.PositionsService.GetLatestGroupPositions:output_type -> lovice.positions.v1.GetLatestGroupPositionsResponse
 	6, // [6:9] is the sub-list for method output_type
 	3, // [3:6] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name

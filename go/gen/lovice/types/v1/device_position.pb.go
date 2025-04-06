@@ -75,7 +75,8 @@ func (x *DevicePosition) GetPosition() *Position {
 
 type DevicePositionList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     []*DevicePosition      `protobuf:"bytes,1,rep,name=positions,proto3" json:"positions,omitempty"`
+	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	Positions     []*Position            `protobuf:"bytes,2,rep,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -110,7 +111,14 @@ func (*DevicePositionList) Descriptor() ([]byte, []int) {
 	return file_lovice_types_v1_device_position_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *DevicePositionList) GetPositions() []*DevicePosition {
+func (x *DevicePositionList) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *DevicePositionList) GetPositions() []*Position {
 	if x != nil {
 		return x.Positions
 	}
@@ -124,9 +132,10 @@ const file_lovice_types_v1_device_position_proto_rawDesc = "" +
 	"%lovice/types/v1/device_position.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"d\n" +
 	"\x0eDevicePosition\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x125\n" +
-	"\bposition\x18\x02 \x01(\v2\x19.lovice.types.v1.PositionR\bposition\"S\n" +
-	"\x12DevicePositionList\x12=\n" +
-	"\tpositions\x18\x01 \x03(\v2\x1f.lovice.types.v1.DevicePositionR\tpositionsB\xc6\x01\n" +
+	"\bposition\x18\x02 \x01(\v2\x19.lovice.types.v1.PositionR\bposition\"j\n" +
+	"\x12DevicePositionList\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x127\n" +
+	"\tpositions\x18\x02 \x03(\v2\x19.lovice.types.v1.PositionR\tpositionsB\xc6\x01\n" +
 	"\x13com.lovice.types.v1B\x13DevicePositionProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (
@@ -149,7 +158,7 @@ var file_lovice_types_v1_device_position_proto_goTypes = []any{
 }
 var file_lovice_types_v1_device_position_proto_depIdxs = []int32{
 	2, // 0: lovice.types.v1.DevicePosition.position:type_name -> lovice.types.v1.Position
-	0, // 1: lovice.types.v1.DevicePositionList.positions:type_name -> lovice.types.v1.DevicePosition
+	2, // 1: lovice.types.v1.DevicePositionList.positions:type_name -> lovice.types.v1.Position
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name

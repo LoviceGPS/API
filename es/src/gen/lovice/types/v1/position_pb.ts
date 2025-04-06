@@ -10,34 +10,41 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/position.proto.
  */
 export const file_lovice_types_v1_position: GenFile = /*@__PURE__*/
-  fileDesc("Ch5sb3ZpY2UvdHlwZXMvdjEvcG9zaXRpb24ucHJvdG8SD2xvdmljZS50eXBlcy52MSJhCghQb3NpdGlvbhIQCghsYXRpdHVkZRgBIAEoARIRCglsb25naXR1ZGUYAiABKAESEAoIYWx0aXR1ZGUYAyABKAESDQoFc3BlZWQYBCABKAESDwoHaGVhZGluZxgFIAEoAULAAQoTY29tLmxvdmljZS50eXBlcy52MUINUG9zaXRpb25Qcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z");
+  fileDesc("Ch5sb3ZpY2UvdHlwZXMvdjEvcG9zaXRpb24ucHJvdG8SD2xvdmljZS50eXBlcy52MSJtCghQb3NpdGlvbhIKCgJpZBgBIAEoCRIQCghsYXRpdHVkZRgCIAEoARIRCglsb25naXR1ZGUYAyABKAESEAoIYWx0aXR1ZGUYBCABKAESDQoFc3BlZWQYBSABKAESDwoHaGVhZGluZxgGIAEoAULAAQoTY29tLmxvdmljZS50eXBlcy52MUINUG9zaXRpb25Qcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z");
 
 /**
  * @generated from message lovice.types.v1.Position
  */
 export type Position = Message<"lovice.types.v1.Position"> & {
   /**
-   * @generated from field: double latitude = 1;
+   * Position ID, to prevent duplicates
+   *
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: double latitude = 2;
    */
   latitude: number;
 
   /**
-   * @generated from field: double longitude = 2;
+   * @generated from field: double longitude = 3;
    */
   longitude: number;
 
   /**
-   * @generated from field: double altitude = 3;
+   * @generated from field: double altitude = 4;
    */
   altitude: number;
 
   /**
-   * @generated from field: double speed = 4;
+   * @generated from field: double speed = 5;
    */
   speed: number;
 
   /**
-   * @generated from field: double heading = 5;
+   * @generated from field: double heading = 6;
    */
   heading: number;
 };

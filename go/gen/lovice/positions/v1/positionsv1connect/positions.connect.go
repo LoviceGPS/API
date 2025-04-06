@@ -39,9 +39,9 @@ const (
 	// PositionsServiceGetGroupProcedure is the fully-qualified name of the PositionsService's GetGroup
 	// RPC.
 	PositionsServiceGetGroupProcedure = "/lovice.positions.v1.PositionsService/GetGroup"
-	// PositionsServiceGetGroupPositionsProcedure is the fully-qualified name of the PositionsService's
-	// GetGroupPositions RPC.
-	PositionsServiceGetGroupPositionsProcedure = "/lovice.positions.v1.PositionsService/GetGroupPositions"
+	// PositionsServiceGetLatestGroupPositionsProcedure is the fully-qualified name of the
+	// PositionsService's GetLatestGroupPositions RPC.
+	PositionsServiceGetLatestGroupPositionsProcedure = "/lovice.positions.v1.PositionsService/GetLatestGroupPositions"
 )
 
 // PositionsServiceClient is a client for the lovice.positions.v1.PositionsService service.
@@ -53,7 +53,7 @@ type PositionsServiceClient interface {
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
 	// Get positions for a group
 	// Use GetGroup to get user data and relate it to the positions
-	GetGroupPositions(context.Context, *connect.Request[v1.GetGroupPositionsRequest]) (*connect.Response[v1.GetGroupPositionsResponse], error)
+	GetLatestGroupPositions(context.Context, *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error)
 }
 
 // NewPositionsServiceClient constructs a client for the lovice.positions.v1.PositionsService
@@ -79,10 +79,10 @@ func NewPositionsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(positionsServiceMethods.ByName("GetGroup")),
 			connect.WithClientOptions(opts...),
 		),
-		getGroupPositions: connect.NewClient[v1.GetGroupPositionsRequest, v1.GetGroupPositionsResponse](
+		getLatestGroupPositions: connect.NewClient[v1.GetLatestGroupPositionsRequest, v1.GetLatestGroupPositionsResponse](
 			httpClient,
-			baseURL+PositionsServiceGetGroupPositionsProcedure,
-			connect.WithSchema(positionsServiceMethods.ByName("GetGroupPositions")),
+			baseURL+PositionsServiceGetLatestGroupPositionsProcedure,
+			connect.WithSchema(positionsServiceMethods.ByName("GetLatestGroupPositions")),
 			connect.WithClientOptions(opts...),
 		),
 	}
@@ -90,9 +90,9 @@ func NewPositionsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 
 // positionsServiceClient implements PositionsServiceClient.
 type positionsServiceClient struct {
-	sendPositions     *connect.Client[v1.SendPositionsRequest, v1.SendPositionsResponse]
-	getGroup          *connect.Client[v1.GetGroupRequest, v1.GetGroupResponse]
-	getGroupPositions *connect.Client[v1.GetGroupPositionsRequest, v1.GetGroupPositionsResponse]
+	sendPositions           *connect.Client[v1.SendPositionsRequest, v1.SendPositionsResponse]
+	getGroup                *connect.Client[v1.GetGroupRequest, v1.GetGroupResponse]
+	getLatestGroupPositions *connect.Client[v1.GetLatestGroupPositionsRequest, v1.GetLatestGroupPositionsResponse]
 }
 
 // SendPositions calls lovice.positions.v1.PositionsService.SendPositions.
@@ -105,9 +105,9 @@ func (c *positionsServiceClient) GetGroup(ctx context.Context, req *connect.Requ
 	return c.getGroup.CallUnary(ctx, req)
 }
 
-// GetGroupPositions calls lovice.positions.v1.PositionsService.GetGroupPositions.
-func (c *positionsServiceClient) GetGroupPositions(ctx context.Context, req *connect.Request[v1.GetGroupPositionsRequest]) (*connect.Response[v1.GetGroupPositionsResponse], error) {
-	return c.getGroupPositions.CallUnary(ctx, req)
+// GetLatestGroupPositions calls lovice.positions.v1.PositionsService.GetLatestGroupPositions.
+func (c *positionsServiceClient) GetLatestGroupPositions(ctx context.Context, req *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error) {
+	return c.getLatestGroupPositions.CallUnary(ctx, req)
 }
 
 // PositionsServiceHandler is an implementation of the lovice.positions.v1.PositionsService service.
@@ -119,7 +119,7 @@ type PositionsServiceHandler interface {
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
 	// Get positions for a group
 	// Use GetGroup to get user data and relate it to the positions
-	GetGroupPositions(context.Context, *connect.Request[v1.GetGroupPositionsRequest]) (*connect.Response[v1.GetGroupPositionsResponse], error)
+	GetLatestGroupPositions(context.Context, *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error)
 }
 
 // NewPositionsServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -141,10 +141,10 @@ func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.Han
 		connect.WithSchema(positionsServiceMethods.ByName("GetGroup")),
 		connect.WithHandlerOptions(opts...),
 	)
-	positionsServiceGetGroupPositionsHandler := connect.NewUnaryHandler(
-		PositionsServiceGetGroupPositionsProcedure,
-		svc.GetGroupPositions,
-		connect.WithSchema(positionsServiceMethods.ByName("GetGroupPositions")),
+	positionsServiceGetLatestGroupPositionsHandler := connect.NewUnaryHandler(
+		PositionsServiceGetLatestGroupPositionsProcedure,
+		svc.GetLatestGroupPositions,
+		connect.WithSchema(positionsServiceMethods.ByName("GetLatestGroupPositions")),
 		connect.WithHandlerOptions(opts...),
 	)
 	return "/lovice.positions.v1.PositionsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -153,8 +153,8 @@ func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.Han
 			positionsServiceSendPositionsHandler.ServeHTTP(w, r)
 		case PositionsServiceGetGroupProcedure:
 			positionsServiceGetGroupHandler.ServeHTTP(w, r)
-		case PositionsServiceGetGroupPositionsProcedure:
-			positionsServiceGetGroupPositionsHandler.ServeHTTP(w, r)
+		case PositionsServiceGetLatestGroupPositionsProcedure:
+			positionsServiceGetLatestGroupPositionsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -172,6 +172,6 @@ func (UnimplementedPositionsServiceHandler) GetGroup(context.Context, *connect.R
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.GetGroup is not implemented"))
 }
 
-func (UnimplementedPositionsServiceHandler) GetGroupPositions(context.Context, *connect.Request[v1.GetGroupPositionsRequest]) (*connect.Response[v1.GetGroupPositionsResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.GetGroupPositions is not implemented"))
+func (UnimplementedPositionsServiceHandler) GetLatestGroupPositions(context.Context, *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.GetLatestGroupPositions is not implemented"))
 }

@@ -3,9 +3,10 @@ syntax = "proto3";
 package lovice.types.v1;
 
 message Position {
-  double latitude = 1;
-  double longitude = 2;
-  double altitude = 3;
-  double speed = 4;
-  double heading = 5;
+  string id = 1; // Position ID, to prevent duplicates
+  double latitude = 2;
+  double longitude = 3;
+  double altitude = 4;
+  double speed = 5;
+  double heading = 6;
 }
