@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/device.proto.
  */
 export const file_lovice_types_v1_device: GenFile = /*@__PURE__*/
-  fileDesc("Chxsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiIgoGRGV2aWNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAlCvgEKE2NvbS5sb3ZpY2UudHlwZXMudjFCC0RldmljZVByb3RvUAFaPGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvdHlwZXMvdjE7dHlwZXN2MaICA0xUWKoCD0xvdmljZS5UeXBlcy5WMcoCD0xvdmljZVxUeXBlc1xWMeICG0xvdmljZVxUeXBlc1xWMVxHUEJNZXRhZGF0YeoCEUxvdmljZTo6VHlwZXM6OlYxYgZwcm90bzM");
+  fileDesc("Chxsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiIgoGRGV2aWNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkiNgoKRGV2aWNlTGlzdBIoCgdkZXZpY2VzGAEgAygLMhcubG92aWNlLnR5cGVzLnYxLkRldmljZUK+AQoTY29tLmxvdmljZS50eXBlcy52MUILRGV2aWNlUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw");
 
 /**
  * @generated from message lovice.types.v1.Device
@@ -33,4 +33,21 @@ export type Device = Message<"lovice.types.v1.Device"> & {
  */
 export const DeviceSchema: GenMessage<Device> = /*@__PURE__*/
   messageDesc(file_lovice_types_v1_device, 0);
+
+/**
+ * @generated from message lovice.types.v1.DeviceList
+ */
+export type DeviceList = Message<"lovice.types.v1.DeviceList"> & {
+  /**
+   * @generated from field: repeated lovice.types.v1.Device devices = 1;
+   */
+  devices: Device[];
+};
+
+/**
+ * Describes the message lovice.types.v1.DeviceList.
+ * Use `create(DeviceListSchema)` to create a new message.
+ */
+export const DeviceListSchema: GenMessage<DeviceList> = /*@__PURE__*/
+  messageDesc(file_lovice_types_v1_device, 1);
 
