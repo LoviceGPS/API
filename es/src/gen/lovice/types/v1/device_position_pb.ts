@@ -12,34 +12,12 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/device_position.proto.
  */
 export const file_lovice_types_v1_device_position: GenFile = /*@__PURE__*/
-  fileDesc("CiVsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlX3Bvc2l0aW9uLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiUAoORGV2aWNlUG9zaXRpb24SEQoJZGV2aWNlX2lkGAEgASgJEisKCHBvc2l0aW9uGAIgASgLMhkubG92aWNlLnR5cGVzLnYxLlBvc2l0aW9uIlUKEkRldmljZVBvc2l0aW9uTGlzdBIRCglkZXZpY2VfaWQYASABKAkSLAoJcG9zaXRpb25zGAIgAygLMhkubG92aWNlLnR5cGVzLnYxLlBvc2l0aW9uQsYBChNjb20ubG92aWNlLnR5cGVzLnYxQhNEZXZpY2VQb3NpdGlvblByb3RvUAFaPGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvdHlwZXMvdjE7dHlwZXN2MaICA0xUWKoCD0xvdmljZS5UeXBlcy5WMcoCD0xvdmljZVxUeXBlc1xWMeICG0xvdmljZVxUeXBlc1xWMVxHUEJNZXRhZGF0YeoCEUxvdmljZTo6VHlwZXM6OlYxYgZwcm90bzM", [file_lovice_types_v1_position]);
+  fileDesc("CiVsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlX3Bvc2l0aW9uLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiUgoPRGV2aWNlUG9zaXRpb25zEhEKCWRldmljZV9pZBgBIAEoCRIsCglwb3NpdGlvbnMYAiADKAsyGS5sb3ZpY2UudHlwZXMudjEuUG9zaXRpb25CxgEKE2NvbS5sb3ZpY2UudHlwZXMudjFCE0RldmljZVBvc2l0aW9uUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw", [file_lovice_types_v1_position]);
 
 /**
- * @generated from message lovice.types.v1.DevicePosition
+ * @generated from message lovice.types.v1.DevicePositions
  */
-export type DevicePosition = Message<"lovice.types.v1.DevicePosition"> & {
-  /**
-   * @generated from field: string device_id = 1;
-   */
-  deviceId: string;
-
-  /**
-   * @generated from field: lovice.types.v1.Position position = 2;
-   */
-  position?: Position;
-};
-
-/**
- * Describes the message lovice.types.v1.DevicePosition.
- * Use `create(DevicePositionSchema)` to create a new message.
- */
-export const DevicePositionSchema: GenMessage<DevicePosition> = /*@__PURE__*/
-  messageDesc(file_lovice_types_v1_device_position, 0);
-
-/**
- * @generated from message lovice.types.v1.DevicePositionList
- */
-export type DevicePositionList = Message<"lovice.types.v1.DevicePositionList"> & {
+export type DevicePositions = Message<"lovice.types.v1.DevicePositions"> & {
   /**
    * @generated from field: string device_id = 1;
    */
@@ -52,9 +30,9 @@ export type DevicePositionList = Message<"lovice.types.v1.DevicePositionList"> &
 };
 
 /**
- * Describes the message lovice.types.v1.DevicePositionList.
- * Use `create(DevicePositionListSchema)` to create a new message.
+ * Describes the message lovice.types.v1.DevicePositions.
+ * Use `create(DevicePositionsSchema)` to create a new message.
  */
-export const DevicePositionListSchema: GenMessage<DevicePositionList> = /*@__PURE__*/
-  messageDesc(file_lovice_types_v1_device_position, 1);
+export const DevicePositionsSchema: GenMessage<DevicePositions> = /*@__PURE__*/
+  messageDesc(file_lovice_types_v1_device_position, 0);
 

@@ -4,12 +4,7 @@ package lovice.types.v1;
 
 import "lovice/types/v1/position.proto";
 
-message DevicePosition {
-  string device_id = 1;
-  Position position = 2;
-}
-
-message DevicePositionList {
+message DevicePositions {
   string device_id = 1;
   repeated Position positions = 2;
 }

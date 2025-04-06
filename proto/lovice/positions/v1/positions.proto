@@ -2,8 +2,10 @@ syntax = "proto3";
 
 package lovice.positions.v1;
 
+import "lovice/types/v1/device.proto";
 import "lovice/types/v1/device_position.proto";
 import "lovice/types/v1/group.proto";
+import "lovice/types/v1/user.proto";
 
 // Service for managing device positions
 service PositionsService {
@@ -21,7 +23,7 @@ service PositionsService {
 
 // Request message for sending multiple device positions
 message SendPositionsRequest {
-  types.v1.DevicePositionList positions = 1;
+  types.v1.DevicePositions positions = 1;
 }
 
 // Response message for sending multiple device positions
@@ -38,6 +40,8 @@ message GetGroupRequest {
 // Response message for getting a group
 message GetGroupResponse {
   types.v1.Group group = 1;
+  repeated types.v1.User users = 2;
+  repeated types.v1.Device devices = 3;
 }
 
 // Request message for getting positions for a group
@@ -48,5 +52,5 @@ message GetLatestGroupPositionsRequest {
 // Response message for getting positions for a group
 message GetLatestGroupPositionsResponse {
   string positions_hash = 1; // Used to check if the positions have changed
-  types.v1.DevicePositionList positions = 2;
+  types.v1.DevicePositions positions = 2;
 }

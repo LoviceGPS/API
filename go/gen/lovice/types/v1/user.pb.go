@@ -26,8 +26,7 @@ type User struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	FirstName     string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
 	LastName      string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
-	Devices       []*Device              `protobuf:"bytes,4,rep,name=devices,proto3" json:"devices,omitempty"`
-	GroupIds      []string               `protobuf:"bytes,5,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
+	DeviceIds     []string               `protobuf:"bytes,4,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -83,16 +82,9 @@ func (x *User) GetLastName() string {
 	return ""
 }
 
-func (x *User) GetDevices() []*Device {
+func (x *User) GetDeviceIds() []string {
 	if x != nil {
-		return x.Devices
-	}
-	return nil
-}
-
-func (x *User) GetGroupIds() []string {
-	if x != nil {
-		return x.GroupIds
+		return x.DeviceIds
 	}
 	return nil
 }
@@ -101,14 +93,14 @@ var File_lovice_types_v1_user_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\x1a\x1clovice/types/v1/device.proto\"\xa2\x01\n" +
+	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\"q\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
 	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
-	"\tlast_name\x18\x03 \x01(\tR\blastName\x121\n" +
-	"\adevices\x18\x04 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\x12\x1b\n" +
-	"\tgroup_ids\x18\x05 \x03(\tR\bgroupIdsB\xbc\x01\n" +
+	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x1d\n" +
+	"\n" +
+	"device_ids\x18\x04 \x03(\tR\tdeviceIdsB\xbc\x01\n" +
 	"\x13com.lovice.types.v1B\tUserProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (
@@ -125,16 +117,14 @@ func file_lovice_types_v1_user_proto_rawDescGZIP() []byte {
 
 var file_lovice_types_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_lovice_types_v1_user_proto_goTypes = []any{
-	(*User)(nil),   // 0: lovice.types.v1.User
-	(*Device)(nil), // 1: lovice.types.v1.Device
+	(*User)(nil), // 0: lovice.types.v1.User
 }
 var file_lovice_types_v1_user_proto_depIdxs = []int32{
-	1, // 0: lovice.types.v1.User.devices:type_name -> lovice.types.v1.Device
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	0, // [0:0] is the sub-list for method output_type
+	0, // [0:0] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_lovice_types_v1_user_proto_init() }
@@ -142,7 +132,6 @@ func file_lovice_types_v1_user_proto_init() {
 	if File_lovice_types_v1_user_proto != nil {
 		return
 	}
-	file_lovice_types_v1_device_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

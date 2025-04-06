@@ -21,59 +21,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type DevicePosition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	Position      *Position              `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DevicePosition) Reset() {
-	*x = DevicePosition{}
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DevicePosition) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DevicePosition) ProtoMessage() {}
-
-func (x *DevicePosition) ProtoReflect() protoreflect.Message {
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DevicePosition.ProtoReflect.Descriptor instead.
-func (*DevicePosition) Descriptor() ([]byte, []int) {
-	return file_lovice_types_v1_device_position_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *DevicePosition) GetDeviceId() string {
-	if x != nil {
-		return x.DeviceId
-	}
-	return ""
-}
-
-func (x *DevicePosition) GetPosition() *Position {
-	if x != nil {
-		return x.Position
-	}
-	return nil
-}
-
-type DevicePositionList struct {
+type DevicePositions struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
 	Positions     []*Position            `protobuf:"bytes,2,rep,name=positions,proto3" json:"positions,omitempty"`
@@ -81,21 +29,21 @@ type DevicePositionList struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DevicePositionList) Reset() {
-	*x = DevicePositionList{}
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[1]
+func (x *DevicePositions) Reset() {
+	*x = DevicePositions{}
+	mi := &file_lovice_types_v1_device_position_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DevicePositionList) String() string {
+func (x *DevicePositions) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DevicePositionList) ProtoMessage() {}
+func (*DevicePositions) ProtoMessage() {}
 
-func (x *DevicePositionList) ProtoReflect() protoreflect.Message {
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[1]
+func (x *DevicePositions) ProtoReflect() protoreflect.Message {
+	mi := &file_lovice_types_v1_device_position_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -106,19 +54,19 @@ func (x *DevicePositionList) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DevicePositionList.ProtoReflect.Descriptor instead.
-func (*DevicePositionList) Descriptor() ([]byte, []int) {
-	return file_lovice_types_v1_device_position_proto_rawDescGZIP(), []int{1}
+// Deprecated: Use DevicePositions.ProtoReflect.Descriptor instead.
+func (*DevicePositions) Descriptor() ([]byte, []int) {
+	return file_lovice_types_v1_device_position_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *DevicePositionList) GetDeviceId() string {
+func (x *DevicePositions) GetDeviceId() string {
 	if x != nil {
 		return x.DeviceId
 	}
 	return ""
 }
 
-func (x *DevicePositionList) GetPositions() []*Position {
+func (x *DevicePositions) GetPositions() []*Position {
 	if x != nil {
 		return x.Positions
 	}
@@ -129,11 +77,8 @@ var File_lovice_types_v1_device_position_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_device_position_proto_rawDesc = "" +
 	"\n" +
-	"%lovice/types/v1/device_position.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"d\n" +
-	"\x0eDevicePosition\x12\x1b\n" +
-	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x125\n" +
-	"\bposition\x18\x02 \x01(\v2\x19.lovice.types.v1.PositionR\bposition\"j\n" +
-	"\x12DevicePositionList\x12\x1b\n" +
+	"%lovice/types/v1/device_position.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"g\n" +
+	"\x0fDevicePositions\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x127\n" +
 	"\tpositions\x18\x02 \x03(\v2\x19.lovice.types.v1.PositionR\tpositionsB\xc6\x01\n" +
 	"\x13com.lovice.types.v1B\x13DevicePositionProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
@@ -150,20 +95,18 @@ func file_lovice_types_v1_device_position_proto_rawDescGZIP() []byte {
 	return file_lovice_types_v1_device_position_proto_rawDescData
 }
 
-var file_lovice_types_v1_device_position_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_lovice_types_v1_device_position_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_lovice_types_v1_device_position_proto_goTypes = []any{
-	(*DevicePosition)(nil),     // 0: lovice.types.v1.DevicePosition
-	(*DevicePositionList)(nil), // 1: lovice.types.v1.DevicePositionList
-	(*Position)(nil),           // 2: lovice.types.v1.Position
+	(*DevicePositions)(nil), // 0: lovice.types.v1.DevicePositions
+	(*Position)(nil),        // 1: lovice.types.v1.Position
 }
 var file_lovice_types_v1_device_position_proto_depIdxs = []int32{
-	2, // 0: lovice.types.v1.DevicePosition.position:type_name -> lovice.types.v1.Position
-	2, // 1: lovice.types.v1.DevicePositionList.positions:type_name -> lovice.types.v1.Position
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	1, // 0: lovice.types.v1.DevicePositions.positions:type_name -> lovice.types.v1.Position
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_lovice_types_v1_device_position_proto_init() }
@@ -178,7 +121,7 @@ func file_lovice_types_v1_device_position_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lovice_types_v1_device_position_proto_rawDesc), len(file_lovice_types_v1_device_position_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

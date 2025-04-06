@@ -4,17 +4,21 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv1";
-import type { DevicePositionList } from "../../types/v1/device_position_pb";
+import type { Device } from "../../types/v1/device_pb";
+import { file_lovice_types_v1_device } from "../../types/v1/device_pb";
+import type { DevicePositions } from "../../types/v1/device_position_pb";
 import { file_lovice_types_v1_device_position } from "../../types/v1/device_position_pb";
 import type { Group } from "../../types/v1/group_pb";
 import { file_lovice_types_v1_group } from "../../types/v1/group_pb";
+import type { User } from "../../types/v1/user_pb";
+import { file_lovice_types_v1_user } from "../../types/v1/user_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file lovice/positions/v1/positions.proto.
  */
 export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
-  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJOChRTZW5kUG9zaXRpb25zUmVxdWVzdBI2Cglwb3NpdGlvbnMYASABKAsyIy5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25MaXN0IjkKFVNlbmRQb3NpdGlvbnNSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIjkKEEdldEdyb3VwUmVzcG9uc2USJQoFZ3JvdXAYASABKAsyFi5sb3ZpY2UudHlwZXMudjEuR3JvdXAiMgoeR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJInEKH0dldExhdGVzdEdyb3VwUG9zaXRpb25zUmVzcG9uc2USFgoOcG9zaXRpb25zX2hhc2gYASABKAkSNgoJcG9zaXRpb25zGAIgASgLMiMubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9uTGlzdDLgAgoQUG9zaXRpb25zU2VydmljZRJoCg1TZW5kUG9zaXRpb25zEikubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVxdWVzdBoqLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1Jlc3BvbnNlIgASWQoIR2V0R3JvdXASJC5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVxdWVzdBolLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBSZXNwb25zZSIAEoYBChdHZXRMYXRlc3RHcm91cFBvc2l0aW9ucxIzLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0GjQubG92aWNlLnBvc2l0aW9ucy52MS5HZXRMYXRlc3RHcm91cFBvc2l0aW9uc1Jlc3BvbnNlIgBC3QEKF2NvbS5sb3ZpY2UucG9zaXRpb25zLnYxQg5Qb3NpdGlvbnNQcm90b1ABWkRnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3Bvc2l0aW9ucy92MTtwb3NpdGlvbnN2MaICA0xQWKoCE0xvdmljZS5Qb3NpdGlvbnMuVjHKAhNMb3ZpY2VcUG9zaXRpb25zXFYx4gIfTG92aWNlXFBvc2l0aW9uc1xWMVxHUEJNZXRhZGF0YeoCFUxvdmljZTo6UG9zaXRpb25zOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device_position, file_lovice_types_v1_group]);
+  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJLChRTZW5kUG9zaXRpb25zUmVxdWVzdBIzCglwb3NpdGlvbnMYASABKAsyIC5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25zIjkKFVNlbmRQb3NpdGlvbnNSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIokBChBHZXRHcm91cFJlc3BvbnNlEiUKBWdyb3VwGAEgASgLMhYubG92aWNlLnR5cGVzLnYxLkdyb3VwEiQKBXVzZXJzGAIgAygLMhUubG92aWNlLnR5cGVzLnYxLlVzZXISKAoHZGV2aWNlcxgDIAMoCzIXLmxvdmljZS50eXBlcy52MS5EZXZpY2UiMgoeR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIm4KH0dldExhdGVzdEdyb3VwUG9zaXRpb25zUmVzcG9uc2USFgoOcG9zaXRpb25zX2hhc2gYASABKAkSMwoJcG9zaXRpb25zGAIgASgLMiAubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9uczLgAgoQUG9zaXRpb25zU2VydmljZRJoCg1TZW5kUG9zaXRpb25zEikubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVxdWVzdBoqLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1Jlc3BvbnNlIgASWQoIR2V0R3JvdXASJC5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVxdWVzdBolLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBSZXNwb25zZSIAEoYBChdHZXRMYXRlc3RHcm91cFBvc2l0aW9ucxIzLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0GjQubG92aWNlLnBvc2l0aW9ucy52MS5HZXRMYXRlc3RHcm91cFBvc2l0aW9uc1Jlc3BvbnNlIgBC3QEKF2NvbS5sb3ZpY2UucG9zaXRpb25zLnYxQg5Qb3NpdGlvbnNQcm90b1ABWkRnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3Bvc2l0aW9ucy92MTtwb3NpdGlvbnN2MaICA0xQWKoCE0xvdmljZS5Qb3NpdGlvbnMuVjHKAhNMb3ZpY2VcUG9zaXRpb25zXFYx4gIfTG92aWNlXFBvc2l0aW9uc1xWMVxHUEJNZXRhZGF0YeoCFUxvdmljZTo6UG9zaXRpb25zOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device, file_lovice_types_v1_device_position, file_lovice_types_v1_group, file_lovice_types_v1_user]);
 
 /**
  * Request message for sending multiple device positions
@@ -23,9 +27,9 @@ export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
  */
 export type SendPositionsRequest = Message<"lovice.positions.v1.SendPositionsRequest"> & {
   /**
-   * @generated from field: lovice.types.v1.DevicePositionList positions = 1;
+   * @generated from field: lovice.types.v1.DevicePositions positions = 1;
    */
-  positions?: DevicePositionList;
+  positions?: DevicePositions;
 };
 
 /**
@@ -88,6 +92,16 @@ export type GetGroupResponse = Message<"lovice.positions.v1.GetGroupResponse"> &
    * @generated from field: lovice.types.v1.Group group = 1;
    */
   group?: Group;
+
+  /**
+   * @generated from field: repeated lovice.types.v1.User users = 2;
+   */
+  users: User[];
+
+  /**
+   * @generated from field: repeated lovice.types.v1.Device devices = 3;
+   */
+  devices: Device[];
 };
 
 /**
@@ -130,9 +144,9 @@ export type GetLatestGroupPositionsResponse = Message<"lovice.positions.v1.GetLa
   positionsHash: string;
 
   /**
-   * @generated from field: lovice.types.v1.DevicePositionList positions = 2;
+   * @generated from field: lovice.types.v1.DevicePositions positions = 2;
    */
-  positions?: DevicePositionList;
+  positions?: DevicePositions;
 };
 
 /**
