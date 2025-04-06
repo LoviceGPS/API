@@ -25,7 +25,7 @@ const (
 // Request message for sending multiple device positions
 type SendPositionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     []*v1.DevicePosition   `protobuf:"bytes,1,rep,name=positions,proto3" json:"positions,omitempty"`
+	Positions     *v1.DevicePositionList `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -60,7 +60,7 @@ func (*SendPositionsRequest) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *SendPositionsRequest) GetPositions() []*v1.DevicePosition {
+func (x *SendPositionsRequest) GetPositions() *v1.DevicePositionList {
 	if x != nil {
 		return x.Positions
 	}
@@ -258,7 +258,7 @@ func (x *GetGroupPositionsRequest) GetGroupId() string {
 // Response message for getting positions for a group
 type GetGroupPositionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     []*v1.DevicePosition   `protobuf:"bytes,1,rep,name=positions,proto3" json:"positions,omitempty"`
+	Positions     *v1.DevicePositionList `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -293,7 +293,7 @@ func (*GetGroupPositionsResponse) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *GetGroupPositionsResponse) GetPositions() []*v1.DevicePosition {
+func (x *GetGroupPositionsResponse) GetPositions() *v1.DevicePositionList {
 	if x != nil {
 		return x.Positions
 	}
@@ -304,9 +304,9 @@ var File_lovice_positions_v1_positions_proto protoreflect.FileDescriptor
 
 const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\n" +
-	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a%lovice/types/v1/device_position.proto\x1a\x1blovice/types/v1/group.proto\"U\n" +
-	"\x14SendPositionsRequest\x12=\n" +
-	"\tpositions\x18\x01 \x03(\v2\x1f.lovice.types.v1.DevicePositionR\tpositions\"K\n" +
+	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a%lovice/types/v1/device_position.proto\x1a\x1blovice/types/v1/group.proto\"Y\n" +
+	"\x14SendPositionsRequest\x12A\n" +
+	"\tpositions\x18\x01 \x01(\v2#.lovice.types.v1.DevicePositionListR\tpositions\"K\n" +
 	"\x15SendPositionsResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\",\n" +
@@ -315,9 +315,9 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x10GetGroupResponse\x12,\n" +
 	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\"5\n" +
 	"\x18GetGroupPositionsRequest\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"Z\n" +
-	"\x19GetGroupPositionsResponse\x12=\n" +
-	"\tpositions\x18\x01 \x03(\v2\x1f.lovice.types.v1.DevicePositionR\tpositions2\xcd\x02\n" +
+	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"^\n" +
+	"\x19GetGroupPositionsResponse\x12A\n" +
+	"\tpositions\x18\x01 \x01(\v2#.lovice.types.v1.DevicePositionListR\tpositions2\xcd\x02\n" +
 	"\x10PositionsService\x12h\n" +
 	"\rSendPositions\x12).lovice.positions.v1.SendPositionsRequest\x1a*.lovice.positions.v1.SendPositionsResponse\"\x00\x12Y\n" +
 	"\bGetGroup\x12$.lovice.positions.v1.GetGroupRequest\x1a%.lovice.positions.v1.GetGroupResponse\"\x00\x12t\n" +
@@ -344,13 +344,13 @@ var file_lovice_positions_v1_positions_proto_goTypes = []any{
 	(*GetGroupResponse)(nil),          // 3: lovice.positions.v1.GetGroupResponse
 	(*GetGroupPositionsRequest)(nil),  // 4: lovice.positions.v1.GetGroupPositionsRequest
 	(*GetGroupPositionsResponse)(nil), // 5: lovice.positions.v1.GetGroupPositionsResponse
-	(*v1.DevicePosition)(nil),         // 6: lovice.types.v1.DevicePosition
+	(*v1.DevicePositionList)(nil),     // 6: lovice.types.v1.DevicePositionList
 	(*v1.Group)(nil),                  // 7: lovice.types.v1.Group
 }
 var file_lovice_positions_v1_positions_proto_depIdxs = []int32{
-	6, // 0: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePosition
+	6, // 0: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositionList
 	7, // 1: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
-	6, // 2: lovice.positions.v1.GetGroupPositionsResponse.positions:type_name -> lovice.types.v1.DevicePosition
+	6, // 2: lovice.positions.v1.GetGroupPositionsResponse.positions:type_name -> lovice.types.v1.DevicePositionList
 	0, // 3: lovice.positions.v1.PositionsService.SendPositions:input_type -> lovice.positions.v1.SendPositionsRequest
 	2, // 4: lovice.positions.v1.PositionsService.GetGroup:input_type -> lovice.positions.v1.GetGroupRequest
 	4, // 5: lovice.positions.v1.PositionsService.GetGroupPositions:input_type -> lovice.positions.v1.GetGroupPositionsRequest

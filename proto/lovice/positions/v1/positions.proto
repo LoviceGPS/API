@@ -21,7 +21,7 @@ service PositionsService {
 
 // Request message for sending multiple device positions
 message SendPositionsRequest {
-  repeated types.v1.DevicePosition positions = 1;
+  types.v1.DevicePositionList positions = 1;
 }
 
 // Response message for sending multiple device positions
@@ -47,5 +47,5 @@ message GetGroupPositionsRequest {
 
 // Response message for getting positions for a group
 message GetGroupPositionsResponse {
-  repeated types.v1.DevicePosition positions = 1;
+  types.v1.DevicePositionList positions = 1;
 }

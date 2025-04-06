@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv1";
-import type { DevicePosition } from "../../types/v1/device_position_pb";
+import type { DevicePositionList } from "../../types/v1/device_position_pb";
 import { file_lovice_types_v1_device_position } from "../../types/v1/device_position_pb";
 import type { Group } from "../../types/v1/group_pb";
 import { file_lovice_types_v1_group } from "../../types/v1/group_pb";
@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/positions/v1/positions.proto.
  */
 export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
-  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJKChRTZW5kUG9zaXRpb25zUmVxdWVzdBIyCglwb3NpdGlvbnMYASADKAsyHy5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb24iOQoVU2VuZFBvc2l0aW9uc1Jlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVzc2FnZRgCIAEoCSIjCg9HZXRHcm91cFJlcXVlc3QSEAoIZ3JvdXBfaWQYASABKAkiOQoQR2V0R3JvdXBSZXNwb25zZRIlCgVncm91cBgBIAEoCzIWLmxvdmljZS50eXBlcy52MS5Hcm91cCIsChhHZXRHcm91cFBvc2l0aW9uc1JlcXVlc3QSEAoIZ3JvdXBfaWQYASABKAkiTwoZR2V0R3JvdXBQb3NpdGlvbnNSZXNwb25zZRIyCglwb3NpdGlvbnMYASADKAsyHy5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb24yzQIKEFBvc2l0aW9uc1NlcnZpY2USaAoNU2VuZFBvc2l0aW9ucxIpLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1JlcXVlc3QaKi5sb3ZpY2UucG9zaXRpb25zLnYxLlNlbmRQb3NpdGlvbnNSZXNwb25zZSIAElkKCEdldEdyb3VwEiQubG92aWNlLnBvc2l0aW9ucy52MS5HZXRHcm91cFJlcXVlc3QaJS5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVzcG9uc2UiABJ0ChFHZXRHcm91cFBvc2l0aW9ucxItLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0Gi4ubG92aWNlLnBvc2l0aW9ucy52MS5HZXRHcm91cFBvc2l0aW9uc1Jlc3BvbnNlIgBC3QEKF2NvbS5sb3ZpY2UucG9zaXRpb25zLnYxQg5Qb3NpdGlvbnNQcm90b1ABWkRnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3Bvc2l0aW9ucy92MTtwb3NpdGlvbnN2MaICA0xQWKoCE0xvdmljZS5Qb3NpdGlvbnMuVjHKAhNMb3ZpY2VcUG9zaXRpb25zXFYx4gIfTG92aWNlXFBvc2l0aW9uc1xWMVxHUEJNZXRhZGF0YeoCFUxvdmljZTo6UG9zaXRpb25zOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device_position, file_lovice_types_v1_group]);
+  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJOChRTZW5kUG9zaXRpb25zUmVxdWVzdBI2Cglwb3NpdGlvbnMYASABKAsyIy5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25MaXN0IjkKFVNlbmRQb3NpdGlvbnNSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIjkKEEdldEdyb3VwUmVzcG9uc2USJQoFZ3JvdXAYASABKAsyFi5sb3ZpY2UudHlwZXMudjEuR3JvdXAiLAoYR2V0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIlMKGUdldEdyb3VwUG9zaXRpb25zUmVzcG9uc2USNgoJcG9zaXRpb25zGAEgASgLMiMubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9uTGlzdDLNAgoQUG9zaXRpb25zU2VydmljZRJoCg1TZW5kUG9zaXRpb25zEikubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVxdWVzdBoqLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1Jlc3BvbnNlIgASWQoIR2V0R3JvdXASJC5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVxdWVzdBolLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBSZXNwb25zZSIAEnQKEUdldEdyb3VwUG9zaXRpb25zEi0ubG92aWNlLnBvc2l0aW9ucy52MS5HZXRHcm91cFBvc2l0aW9uc1JlcXVlc3QaLi5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUG9zaXRpb25zUmVzcG9uc2UiAELdAQoXY29tLmxvdmljZS5wb3NpdGlvbnMudjFCDlBvc2l0aW9uc1Byb3RvUAFaRGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvcG9zaXRpb25zL3YxO3Bvc2l0aW9uc3YxogIDTFBYqgITTG92aWNlLlBvc2l0aW9ucy5WMcoCE0xvdmljZVxQb3NpdGlvbnNcVjHiAh9Mb3ZpY2VcUG9zaXRpb25zXFYxXEdQQk1ldGFkYXRh6gIVTG92aWNlOjpQb3NpdGlvbnM6OlYxYgZwcm90bzM", [file_lovice_types_v1_device_position, file_lovice_types_v1_group]);
 
 /**
  * Request message for sending multiple device positions
@@ -23,9 +23,9 @@ export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
  */
 export type SendPositionsRequest = Message<"lovice.positions.v1.SendPositionsRequest"> & {
   /**
-   * @generated from field: repeated lovice.types.v1.DevicePosition positions = 1;
+   * @generated from field: lovice.types.v1.DevicePositionList positions = 1;
    */
-  positions: DevicePosition[];
+  positions?: DevicePositionList;
 };
 
 /**
@@ -123,9 +123,9 @@ export const GetGroupPositionsRequestSchema: GenMessage<GetGroupPositionsRequest
  */
 export type GetGroupPositionsResponse = Message<"lovice.positions.v1.GetGroupPositionsResponse"> & {
   /**
-   * @generated from field: repeated lovice.types.v1.DevicePosition positions = 1;
+   * @generated from field: lovice.types.v1.DevicePositionList positions = 1;
    */
-  positions: DevicePosition[];
+  positions?: DevicePositionList;
 };
 
 /**
