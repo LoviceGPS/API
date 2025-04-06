@@ -8,7 +8,3 @@ message User {
   string last_name = 3;
   repeated string device_ids = 4;
 }
-
-message UserList {
-  repeated User users = 1;
-}
