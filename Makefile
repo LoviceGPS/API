@@ -1,9 +1,9 @@
 .DEFAULT_GOAL := all
 
-.PHONY: all generate tidy lint format
+.PHONY: all generate tidy lint format build-es
 
 # Default target
-all: generate tidy lint format
+all: generate tidy lint format build-es
 
 # Generate code from proto files
 generate:
@@ -24,6 +24,9 @@ format:
 # Show breaking changes
 breaking:
 	buf breaking --against 'https://gitlab.com/device-locator/api.git'
+
+build-es:
+	cd es && bun run build
 
 # Help command
 help:
