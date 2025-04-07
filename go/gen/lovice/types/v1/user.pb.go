@@ -29,6 +29,7 @@ type User struct {
 	LastName      string                 `protobuf:"bytes,4,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
 	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
 	DeviceIds     []string               `protobuf:"bytes,6,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
+	GroupIds      []string               `protobuf:"bytes,7,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -105,11 +106,18 @@ func (x *User) GetDeviceIds() []string {
 	return nil
 }
 
+func (x *User) GetGroupIds() []string {
+	if x != nil {
+		return x.GroupIds
+	}
+	return nil
+}
+
 var File_lovice_types_v1_user_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\"\xa3\x01\n" +
+	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\"\xc0\x01\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1d\n" +
@@ -118,7 +126,8 @@ const file_lovice_types_v1_user_proto_rawDesc = "" +
 	"\tlast_name\x18\x04 \x01(\tR\blastName\x12\x14\n" +
 	"\x05email\x18\x05 \x01(\tR\x05email\x12\x1d\n" +
 	"\n" +
-	"device_ids\x18\x06 \x03(\tR\tdeviceIdsB\xbc\x01\n" +
+	"device_ids\x18\x06 \x03(\tR\tdeviceIds\x12\x1b\n" +
+	"\tgroup_ids\x18\a \x03(\tR\bgroupIdsB\xbc\x01\n" +
 	"\x13com.lovice.types.v1B\tUserProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (
