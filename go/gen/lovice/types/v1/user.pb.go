@@ -24,9 +24,11 @@ const (
 type User struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	FirstName     string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
-	LastName      string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
-	DeviceIds     []string               `protobuf:"bytes,4,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	FirstName     string                 `protobuf:"bytes,3,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName      string                 `protobuf:"bytes,4,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	DeviceIds     []string               `protobuf:"bytes,6,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -68,6 +70,13 @@ func (x *User) GetId() string {
 	return ""
 }
 
+func (x *User) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
 func (x *User) GetFirstName() string {
 	if x != nil {
 		return x.FirstName
@@ -78,6 +87,13 @@ func (x *User) GetFirstName() string {
 func (x *User) GetLastName() string {
 	if x != nil {
 		return x.LastName
+	}
+	return ""
+}
+
+func (x *User) GetEmail() string {
+	if x != nil {
+		return x.Email
 	}
 	return ""
 }
@@ -93,14 +109,16 @@ var File_lovice_types_v1_user_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\"q\n" +
+	"\x1alovice/types/v1/user.proto\x12\x0flovice.types.v1\"\xa3\x01\n" +
 	"\x04User\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x1d\n" +
 	"\n" +
-	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
-	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x1d\n" +
+	"first_name\x18\x03 \x01(\tR\tfirstName\x12\x1b\n" +
+	"\tlast_name\x18\x04 \x01(\tR\blastName\x12\x14\n" +
+	"\x05email\x18\x05 \x01(\tR\x05email\x12\x1d\n" +
 	"\n" +
-	"device_ids\x18\x04 \x03(\tR\tdeviceIdsB\xbc\x01\n" +
+	"device_ids\x18\x06 \x03(\tR\tdeviceIdsB\xbc\x01\n" +
 	"\x13com.lovice.types.v1B\tUserProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (
