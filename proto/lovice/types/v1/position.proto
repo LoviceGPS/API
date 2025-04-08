@@ -2,11 +2,14 @@ syntax = "proto3";
 
 package lovice.types.v1;
 
+import "google/protobuf/timestamp.proto";
+
 message Position {
   string id = 1; // Position ID, to prevent duplicates
-  double latitude = 2;
-  double longitude = 3;
-  double altitude = 4;
-  double speed = 5;
-  double heading = 6;
+  google.protobuf.Timestamp created_at = 2;
+  double latitude = 3;
+  double longitude = 4;
+  double altitude = 5;
+  double speed = 6;
+  double heading = 7;
 }

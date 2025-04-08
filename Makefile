@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := all
 
-.PHONY: all generate tidy lint format build-es
+.PHONY: all generate tidy lint format build-es publish
 
 # Default target
 all: generate tidy lint format build-es
@@ -28,6 +28,10 @@ breaking:
 build-es:
 	cd es && bun run build
 
+# Publish a new version
+publish:
+	./publish.sh
+
 # Help command
 help:
 	@echo "Available commands:"
@@ -39,3 +43,4 @@ help:
 	@echo "  make lint      - Lint proto files"
 	@echo "  make format    - Format proto files"
 	@echo "  make breaking  - Check for breaking changes against remote git repo"
+	@echo "  make publish   - Run the publishing workflow (build, tag, push, npm publish)"

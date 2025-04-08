@@ -4,13 +4,15 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv1";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv1";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file lovice/types/v1/position.proto.
  */
 export const file_lovice_types_v1_position: GenFile = /*@__PURE__*/
-  fileDesc("Ch5sb3ZpY2UvdHlwZXMvdjEvcG9zaXRpb24ucHJvdG8SD2xvdmljZS50eXBlcy52MSJtCghQb3NpdGlvbhIKCgJpZBgBIAEoCRIQCghsYXRpdHVkZRgCIAEoARIRCglsb25naXR1ZGUYAyABKAESEAoIYWx0aXR1ZGUYBCABKAESDQoFc3BlZWQYBSABKAESDwoHaGVhZGluZxgGIAEoAULAAQoTY29tLmxvdmljZS50eXBlcy52MUINUG9zaXRpb25Qcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z");
+  fileDesc("Ch5sb3ZpY2UvdHlwZXMvdjEvcG9zaXRpb24ucHJvdG8SD2xvdmljZS50eXBlcy52MSKdAQoIUG9zaXRpb24SCgoCaWQYASABKAkSLgoKY3JlYXRlZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIbGF0aXR1ZGUYAyABKAESEQoJbG9uZ2l0dWRlGAQgASgBEhAKCGFsdGl0dWRlGAUgASgBEg0KBXNwZWVkGAYgASgBEg8KB2hlYWRpbmcYByABKAFCwAEKE2NvbS5sb3ZpY2UudHlwZXMudjFCDVBvc2l0aW9uUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message lovice.types.v1.Position
@@ -24,27 +26,32 @@ export type Position = Message<"lovice.types.v1.Position"> & {
   id: string;
 
   /**
-   * @generated from field: double latitude = 2;
+   * @generated from field: google.protobuf.Timestamp created_at = 2;
+   */
+  createdAt?: Timestamp;
+
+  /**
+   * @generated from field: double latitude = 3;
    */
   latitude: number;
 
   /**
-   * @generated from field: double longitude = 3;
+   * @generated from field: double longitude = 4;
    */
   longitude: number;
 
   /**
-   * @generated from field: double altitude = 4;
+   * @generated from field: double altitude = 5;
    */
   altitude: number;
 
   /**
-   * @generated from field: double speed = 5;
+   * @generated from field: double speed = 6;
    */
   speed: number;
 
   /**
-   * @generated from field: double heading = 6;
+   * @generated from field: double heading = 7;
    */
   heading: number;
 };
