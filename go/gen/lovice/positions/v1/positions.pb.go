@@ -328,7 +328,7 @@ var File_lovice_positions_v1_positions_proto protoreflect.FileDescriptor
 
 const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\n" +
-	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a%lovice/types/v1/device_position.proto\x1a\x1blovice/types/v1/group.proto\x1a\x1alovice/types/v1/user.proto\"V\n" +
+	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a&lovice/types/v1/device_positions.proto\x1a\x1blovice/types/v1/group.proto\x1a\x1alovice/types/v1/user.proto\"V\n" +
 	"\x14SendPositionsRequest\x12>\n" +
 	"\tpositions\x18\x01 \x01(\v2 .lovice.types.v1.DevicePositionsR\tpositions\"K\n" +
 	"\x15SendPositionsResponse\x12\x18\n" +

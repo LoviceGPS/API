@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.6
 // 	protoc        (unknown)
-// source: lovice/types/v1/device_position.proto
+// source: lovice/types/v1/device_positions.proto
 
 package typesv1
 
@@ -31,7 +31,7 @@ type DevicePositions struct {
 
 func (x *DevicePositions) Reset() {
 	*x = DevicePositions{}
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[0]
+	mi := &file_lovice_types_v1_device_positions_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -43,7 +43,7 @@ func (x *DevicePositions) String() string {
 func (*DevicePositions) ProtoMessage() {}
 
 func (x *DevicePositions) ProtoReflect() protoreflect.Message {
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[0]
+	mi := &file_lovice_types_v1_device_positions_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -56,7 +56,7 @@ func (x *DevicePositions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevicePositions.ProtoReflect.Descriptor instead.
 func (*DevicePositions) Descriptor() ([]byte, []int) {
-	return file_lovice_types_v1_device_position_proto_rawDescGZIP(), []int{0}
+	return file_lovice_types_v1_device_positions_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *DevicePositions) GetDeviceId() string {
@@ -84,7 +84,7 @@ type DevicePositionsList struct {
 
 func (x *DevicePositionsList) Reset() {
 	*x = DevicePositionsList{}
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[1]
+	mi := &file_lovice_types_v1_device_positions_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -96,7 +96,7 @@ func (x *DevicePositionsList) String() string {
 func (*DevicePositionsList) ProtoMessage() {}
 
 func (x *DevicePositionsList) ProtoReflect() protoreflect.Message {
-	mi := &file_lovice_types_v1_device_position_proto_msgTypes[1]
+	mi := &file_lovice_types_v1_device_positions_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -109,7 +109,7 @@ func (x *DevicePositionsList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevicePositionsList.ProtoReflect.Descriptor instead.
 func (*DevicePositionsList) Descriptor() ([]byte, []int) {
-	return file_lovice_types_v1_device_position_proto_rawDescGZIP(), []int{1}
+	return file_lovice_types_v1_device_positions_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *DevicePositionsList) GetDevicePositions() []*DevicePositions {
@@ -119,37 +119,37 @@ func (x *DevicePositionsList) GetDevicePositions() []*DevicePositions {
 	return nil
 }
 
-var File_lovice_types_v1_device_position_proto protoreflect.FileDescriptor
+var File_lovice_types_v1_device_positions_proto protoreflect.FileDescriptor
 
-const file_lovice_types_v1_device_position_proto_rawDesc = "" +
+const file_lovice_types_v1_device_positions_proto_rawDesc = "" +
 	"\n" +
-	"%lovice/types/v1/device_position.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"g\n" +
+	"&lovice/types/v1/device_positions.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"g\n" +
 	"\x0fDevicePositions\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x127\n" +
 	"\tpositions\x18\x02 \x03(\v2\x19.lovice.types.v1.PositionR\tpositions\"b\n" +
 	"\x13DevicePositionsList\x12K\n" +
-	"\x10device_positions\x18\x01 \x03(\v2 .lovice.types.v1.DevicePositionsR\x0fdevicePositionsB\xc6\x01\n" +
-	"\x13com.lovice.types.v1B\x13DevicePositionProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
+	"\x10device_positions\x18\x01 \x03(\v2 .lovice.types.v1.DevicePositionsR\x0fdevicePositionsB\xc7\x01\n" +
+	"\x13com.lovice.types.v1B\x14DevicePositionsProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (
-	file_lovice_types_v1_device_position_proto_rawDescOnce sync.Once
-	file_lovice_types_v1_device_position_proto_rawDescData []byte
+	file_lovice_types_v1_device_positions_proto_rawDescOnce sync.Once
+	file_lovice_types_v1_device_positions_proto_rawDescData []byte
 )
 
-func file_lovice_types_v1_device_position_proto_rawDescGZIP() []byte {
-	file_lovice_types_v1_device_position_proto_rawDescOnce.Do(func() {
-		file_lovice_types_v1_device_position_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_lovice_types_v1_device_position_proto_rawDesc), len(file_lovice_types_v1_device_position_proto_rawDesc)))
+func file_lovice_types_v1_device_positions_proto_rawDescGZIP() []byte {
+	file_lovice_types_v1_device_positions_proto_rawDescOnce.Do(func() {
+		file_lovice_types_v1_device_positions_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_lovice_types_v1_device_positions_proto_rawDesc), len(file_lovice_types_v1_device_positions_proto_rawDesc)))
 	})
-	return file_lovice_types_v1_device_position_proto_rawDescData
+	return file_lovice_types_v1_device_positions_proto_rawDescData
 }
 
-var file_lovice_types_v1_device_position_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_lovice_types_v1_device_position_proto_goTypes = []any{
+var file_lovice_types_v1_device_positions_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_lovice_types_v1_device_positions_proto_goTypes = []any{
 	(*DevicePositions)(nil),     // 0: lovice.types.v1.DevicePositions
 	(*DevicePositionsList)(nil), // 1: lovice.types.v1.DevicePositionsList
 	(*Position)(nil),            // 2: lovice.types.v1.Position
 }
-var file_lovice_types_v1_device_position_proto_depIdxs = []int32{
+var file_lovice_types_v1_device_positions_proto_depIdxs = []int32{
 	2, // 0: lovice.types.v1.DevicePositions.positions:type_name -> lovice.types.v1.Position
 	0, // 1: lovice.types.v1.DevicePositionsList.device_positions:type_name -> lovice.types.v1.DevicePositions
 	2, // [2:2] is the sub-list for method output_type
@@ -159,9 +159,9 @@ var file_lovice_types_v1_device_position_proto_depIdxs = []int32{
 	0, // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_lovice_types_v1_device_position_proto_init() }
-func file_lovice_types_v1_device_position_proto_init() {
-	if File_lovice_types_v1_device_position_proto != nil {
+func init() { file_lovice_types_v1_device_positions_proto_init() }
+func file_lovice_types_v1_device_positions_proto_init() {
+	if File_lovice_types_v1_device_positions_proto != nil {
 		return
 	}
 	file_lovice_types_v1_position_proto_init()
@@ -169,17 +169,17 @@ func file_lovice_types_v1_device_position_proto_init() {
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lovice_types_v1_device_position_proto_rawDesc), len(file_lovice_types_v1_device_position_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lovice_types_v1_device_positions_proto_rawDesc), len(file_lovice_types_v1_device_positions_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_lovice_types_v1_device_position_proto_goTypes,
-		DependencyIndexes: file_lovice_types_v1_device_position_proto_depIdxs,
-		MessageInfos:      file_lovice_types_v1_device_position_proto_msgTypes,
+		GoTypes:           file_lovice_types_v1_device_positions_proto_goTypes,
+		DependencyIndexes: file_lovice_types_v1_device_positions_proto_depIdxs,
+		MessageInfos:      file_lovice_types_v1_device_positions_proto_msgTypes,
 	}.Build()
-	File_lovice_types_v1_device_position_proto = out.File
-	file_lovice_types_v1_device_position_proto_goTypes = nil
-	file_lovice_types_v1_device_position_proto_depIdxs = nil
+	File_lovice_types_v1_device_positions_proto = out.File
+	file_lovice_types_v1_device_positions_proto_goTypes = nil
+	file_lovice_types_v1_device_positions_proto_depIdxs = nil
 }
