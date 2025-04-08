@@ -274,7 +274,7 @@ func (x *GetLatestGroupPositionsRequest) GetGroupId() string {
 // Response message for getting positions for a group
 type GetLatestGroupPositionsResponse struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
-	PositionsHash string                  `protobuf:"bytes,1,opt,name=positions_hash,json=positionsHash,proto3" json:"positions_hash,omitempty"` // Used to check if the positions have changed
+	PositionsHash uint64                  `protobuf:"varint,1,opt,name=positions_hash,json=positionsHash,proto3" json:"positions_hash,omitempty"` // Used to check if the positions have changed
 	Positions     *v1.DevicePositionsList `protobuf:"bytes,2,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -310,11 +310,11 @@ func (*GetLatestGroupPositionsResponse) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *GetLatestGroupPositionsResponse) GetPositionsHash() string {
+func (x *GetLatestGroupPositionsResponse) GetPositionsHash() uint64 {
 	if x != nil {
 		return x.PositionsHash
 	}
-	return ""
+	return 0
 }
 
 func (x *GetLatestGroupPositionsResponse) GetPositions() *v1.DevicePositionsList {
@@ -343,7 +343,7 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x1eGetLatestGroupPositionsRequest\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\x8c\x01\n" +
 	"\x1fGetLatestGroupPositionsResponse\x12%\n" +
-	"\x0epositions_hash\x18\x01 \x01(\tR\rpositionsHash\x12B\n" +
+	"\x0epositions_hash\x18\x01 \x01(\x04R\rpositionsHash\x12B\n" +
 	"\tpositions\x18\x02 \x01(\v2$.lovice.types.v1.DevicePositionsListR\tpositions2\xe0\x02\n" +
 	"\x10PositionsService\x12h\n" +
 	"\rSendPositions\x12).lovice.positions.v1.SendPositionsRequest\x1a*.lovice.positions.v1.SendPositionsResponse\"\x00\x12Y\n" +
