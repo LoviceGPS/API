@@ -6,7 +6,7 @@ import "google/protobuf/timestamp.proto";
 
 message Position {
   string id = 1; // Position ID, to prevent duplicates
-  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp timestamp = 2;
   double latitude = 3;
   double longitude = 4;
   double altitude = 5;
