@@ -42,6 +42,9 @@ make lint
 # Format proto files
 make format
 
+# Publish packages (git tag for go and `npm publish`)
+make publish
+
 # Show available commands
 make help
 ```
