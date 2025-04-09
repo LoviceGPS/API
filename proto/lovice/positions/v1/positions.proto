@@ -5,6 +5,7 @@ package lovice.positions.v1;
 import "lovice/types/v1/device.proto";
 import "lovice/types/v1/device_positions.proto";
 import "lovice/types/v1/group.proto";
+import "lovice/types/v1/group_positions.proto";
 import "lovice/types/v1/user.proto";
 
 // Service for managing device positions
@@ -51,6 +52,5 @@ message GetLatestGroupPositionsRequest {
 
 // Response message for getting positions for a group
 message GetLatestGroupPositionsResponse {
-  uint64 positions_hash = 1; // Used to check if the positions have changed
-  types.v1.DevicePositionsList positions = 2;
+  types.v1.GroupPositions positions = 1;
 }
