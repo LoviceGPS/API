@@ -70,8 +70,6 @@ func (x *SendPositionsRequest) GetPositions() *v1.DevicePositions {
 // Response message for sending multiple device positions
 type SendPositionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -104,20 +102,6 @@ func (x *SendPositionsResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use SendPositionsResponse.ProtoReflect.Descriptor instead.
 func (*SendPositionsResponse) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *SendPositionsResponse) GetSuccess() bool {
-	if x != nil {
-		return x.Success
-	}
-	return false
-}
-
-func (x *SendPositionsResponse) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
 }
 
 // Request message for getting a group
@@ -322,10 +306,8 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\n" +
 	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a&lovice/types/v1/device_positions.proto\x1a\x1blovice/types/v1/group.proto\x1a%lovice/types/v1/group_positions.proto\x1a\x1alovice/types/v1/user.proto\"V\n" +
 	"\x14SendPositionsRequest\x12>\n" +
-	"\tpositions\x18\x01 \x01(\v2 .lovice.types.v1.DevicePositionsR\tpositions\"K\n" +
-	"\x15SendPositionsResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\",\n" +
+	"\tpositions\x18\x01 \x01(\v2 .lovice.types.v1.DevicePositionsR\tpositions\"\x17\n" +
+	"\x15SendPositionsResponse\",\n" +
 	"\x0fGetGroupRequest\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\xa0\x01\n" +
 	"\x10GetGroupResponse\x12,\n" +

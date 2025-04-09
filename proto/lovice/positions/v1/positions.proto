@@ -28,10 +28,7 @@ message SendPositionsRequest {
 }
 
 // Response message for sending multiple device positions
-message SendPositionsResponse {
-  bool success = 1;
-  string message = 2;
-}
+message SendPositionsResponse {}
 
 // Request message for getting a group
 message GetGroupRequest {
