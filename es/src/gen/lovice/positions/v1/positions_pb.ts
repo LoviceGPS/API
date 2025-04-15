@@ -25,6 +25,14 @@ export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
 /**
  * Request message for sending multiple device positions
  *
+ * You should use the private device ID, as the server
+ * hashes it with SHA-256 to after receiving it to
+ * prevent spoofing and ensure privacy.
+ *
+ * The private device ID is defined by the client
+ * and can be any kind of identifier, including but
+ * not limited to a hash of an internal device ID.
+ *
  * @generated from message lovice.positions.v1.SendPositionsRequest
  */
 export type SendPositionsRequest = Message<"lovice.positions.v1.SendPositionsRequest"> & {
@@ -78,6 +86,9 @@ export const GetGroupRequestSchema: GenMessage<GetGroupRequest> = /*@__PURE__*/
 /**
  * Response message for getting a group
  *
+ * The device IDs are hashed with SHA-256
+ * to prevent spoofing and ensure privacy.
+ *
  * @generated from message lovice.positions.v1.GetGroupResponse
  */
 export type GetGroupResponse = Message<"lovice.positions.v1.GetGroupResponse"> & {
@@ -125,6 +136,9 @@ export const GetLatestGroupPositionsRequestSchema: GenMessage<GetLatestGroupPosi
 
 /**
  * Response message for getting positions for a group
+ *
+ * The device IDs are hashed with SHA-256
+ * to prevent spoofing and ensure privacy.
  *
  * @generated from message lovice.positions.v1.GetLatestGroupPositionsResponse
  */

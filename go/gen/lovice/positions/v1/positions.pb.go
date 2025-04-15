@@ -23,6 +23,14 @@ const (
 )
 
 // Request message for sending multiple device positions
+//
+// You should use the private device ID, as the server
+// hashes it with SHA-256 to after receiving it to
+// prevent spoofing and ensure privacy.
+//
+// The private device ID is defined by the client
+// and can be any kind of identifier, including but
+// not limited to a hash of an internal device ID.
 type SendPositionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Positions     *v1.DevicePositions    `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
@@ -150,6 +158,9 @@ func (x *GetGroupRequest) GetGroupId() string {
 }
 
 // Response message for getting a group
+//
+// The device IDs are hashed with SHA-256
+// to prevent spoofing and ensure privacy.
 type GetGroupResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Group         *v1.Group              `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
@@ -256,6 +267,9 @@ func (x *GetLatestGroupPositionsRequest) GetGroupId() string {
 }
 
 // Response message for getting positions for a group
+//
+// The device IDs are hashed with SHA-256
+// to prevent spoofing and ensure privacy.
 type GetLatestGroupPositionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Positions     *v1.GroupPositions     `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
