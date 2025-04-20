@@ -33,27 +33,34 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
-	// PositionsServiceSendPositionsProcedure is the fully-qualified name of the PositionsService's
-	// SendPositions RPC.
-	PositionsServiceSendPositionsProcedure = "/lovice.positions.v1.PositionsService/SendPositions"
+	// PositionsServiceRegisterDeviceProcedure is the fully-qualified name of the PositionsService's
+	// RegisterDevice RPC.
+	PositionsServiceRegisterDeviceProcedure = "/lovice.positions.v1.PositionsService/RegisterDevice"
 	// PositionsServiceGetGroupProcedure is the fully-qualified name of the PositionsService's GetGroup
 	// RPC.
 	PositionsServiceGetGroupProcedure = "/lovice.positions.v1.PositionsService/GetGroup"
 	// PositionsServiceGetLatestGroupPositionsProcedure is the fully-qualified name of the
 	// PositionsService's GetLatestGroupPositions RPC.
 	PositionsServiceGetLatestGroupPositionsProcedure = "/lovice.positions.v1.PositionsService/GetLatestGroupPositions"
+	// PositionsServiceSendPositionsProcedure is the fully-qualified name of the PositionsService's
+	// SendPositions RPC.
+	PositionsServiceSendPositionsProcedure = "/lovice.positions.v1.PositionsService/SendPositions"
 )
 
 // PositionsServiceClient is a client for the lovice.positions.v1.PositionsService service.
 type PositionsServiceClient interface {
-	// Send multiple device position updates
-	SendPositions(context.Context, *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error)
+	// Register the user's device with the backend
+	//
+	// This needs to be called before any device positions are sent.
+	RegisterDevice(context.Context, *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error)
 	// Get a group by id
 	// Returns user data and their devices
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
 	// Get positions for a group
 	// Use GetGroup to get user data and relate it to the positions
 	GetLatestGroupPositions(context.Context, *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error)
+	// Send multiple device position updates
+	SendPositions(context.Context, *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error)
 }
 
 // NewPositionsServiceClient constructs a client for the lovice.positions.v1.PositionsService
@@ -67,10 +74,10 @@ func NewPositionsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 	baseURL = strings.TrimRight(baseURL, "/")
 	positionsServiceMethods := v1.File_lovice_positions_v1_positions_proto.Services().ByName("PositionsService").Methods()
 	return &positionsServiceClient{
-		sendPositions: connect.NewClient[v1.SendPositionsRequest, v1.SendPositionsResponse](
+		registerDevice: connect.NewClient[v1.RegisterDeviceRequest, v1.RegisterDeviceResponse](
 			httpClient,
-			baseURL+PositionsServiceSendPositionsProcedure,
-			connect.WithSchema(positionsServiceMethods.ByName("SendPositions")),
+			baseURL+PositionsServiceRegisterDeviceProcedure,
+			connect.WithSchema(positionsServiceMethods.ByName("RegisterDevice")),
 			connect.WithClientOptions(opts...),
 		),
 		getGroup: connect.NewClient[v1.GetGroupRequest, v1.GetGroupResponse](
@@ -85,19 +92,26 @@ func NewPositionsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(positionsServiceMethods.ByName("GetLatestGroupPositions")),
 			connect.WithClientOptions(opts...),
 		),
+		sendPositions: connect.NewClient[v1.SendPositionsRequest, v1.SendPositionsResponse](
+			httpClient,
+			baseURL+PositionsServiceSendPositionsProcedure,
+			connect.WithSchema(positionsServiceMethods.ByName("SendPositions")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // positionsServiceClient implements PositionsServiceClient.
 type positionsServiceClient struct {
-	sendPositions           *connect.Client[v1.SendPositionsRequest, v1.SendPositionsResponse]
+	registerDevice          *connect.Client[v1.RegisterDeviceRequest, v1.RegisterDeviceResponse]
 	getGroup                *connect.Client[v1.GetGroupRequest, v1.GetGroupResponse]
 	getLatestGroupPositions *connect.Client[v1.GetLatestGroupPositionsRequest, v1.GetLatestGroupPositionsResponse]
+	sendPositions           *connect.Client[v1.SendPositionsRequest, v1.SendPositionsResponse]
 }
 
-// SendPositions calls lovice.positions.v1.PositionsService.SendPositions.
-func (c *positionsServiceClient) SendPositions(ctx context.Context, req *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error) {
-	return c.sendPositions.CallUnary(ctx, req)
+// RegisterDevice calls lovice.positions.v1.PositionsService.RegisterDevice.
+func (c *positionsServiceClient) RegisterDevice(ctx context.Context, req *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error) {
+	return c.registerDevice.CallUnary(ctx, req)
 }
 
 // GetGroup calls lovice.positions.v1.PositionsService.GetGroup.
@@ -110,16 +124,25 @@ func (c *positionsServiceClient) GetLatestGroupPositions(ctx context.Context, re
 	return c.getLatestGroupPositions.CallUnary(ctx, req)
 }
 
+// SendPositions calls lovice.positions.v1.PositionsService.SendPositions.
+func (c *positionsServiceClient) SendPositions(ctx context.Context, req *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error) {
+	return c.sendPositions.CallUnary(ctx, req)
+}
+
 // PositionsServiceHandler is an implementation of the lovice.positions.v1.PositionsService service.
 type PositionsServiceHandler interface {
-	// Send multiple device position updates
-	SendPositions(context.Context, *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error)
+	// Register the user's device with the backend
+	//
+	// This needs to be called before any device positions are sent.
+	RegisterDevice(context.Context, *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error)
 	// Get a group by id
 	// Returns user data and their devices
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
 	// Get positions for a group
 	// Use GetGroup to get user data and relate it to the positions
 	GetLatestGroupPositions(context.Context, *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error)
+	// Send multiple device position updates
+	SendPositions(context.Context, *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error)
 }
 
 // NewPositionsServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -129,10 +152,10 @@ type PositionsServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	positionsServiceMethods := v1.File_lovice_positions_v1_positions_proto.Services().ByName("PositionsService").Methods()
-	positionsServiceSendPositionsHandler := connect.NewUnaryHandler(
-		PositionsServiceSendPositionsProcedure,
-		svc.SendPositions,
-		connect.WithSchema(positionsServiceMethods.ByName("SendPositions")),
+	positionsServiceRegisterDeviceHandler := connect.NewUnaryHandler(
+		PositionsServiceRegisterDeviceProcedure,
+		svc.RegisterDevice,
+		connect.WithSchema(positionsServiceMethods.ByName("RegisterDevice")),
 		connect.WithHandlerOptions(opts...),
 	)
 	positionsServiceGetGroupHandler := connect.NewUnaryHandler(
@@ -147,14 +170,22 @@ func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.Han
 		connect.WithSchema(positionsServiceMethods.ByName("GetLatestGroupPositions")),
 		connect.WithHandlerOptions(opts...),
 	)
+	positionsServiceSendPositionsHandler := connect.NewUnaryHandler(
+		PositionsServiceSendPositionsProcedure,
+		svc.SendPositions,
+		connect.WithSchema(positionsServiceMethods.ByName("SendPositions")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/lovice.positions.v1.PositionsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case PositionsServiceSendPositionsProcedure:
-			positionsServiceSendPositionsHandler.ServeHTTP(w, r)
+		case PositionsServiceRegisterDeviceProcedure:
+			positionsServiceRegisterDeviceHandler.ServeHTTP(w, r)
 		case PositionsServiceGetGroupProcedure:
 			positionsServiceGetGroupHandler.ServeHTTP(w, r)
 		case PositionsServiceGetLatestGroupPositionsProcedure:
 			positionsServiceGetLatestGroupPositionsHandler.ServeHTTP(w, r)
+		case PositionsServiceSendPositionsProcedure:
+			positionsServiceSendPositionsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -164,8 +195,8 @@ func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.Han
 // UnimplementedPositionsServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedPositionsServiceHandler struct{}
 
-func (UnimplementedPositionsServiceHandler) SendPositions(context.Context, *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.SendPositions is not implemented"))
+func (UnimplementedPositionsServiceHandler) RegisterDevice(context.Context, *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.RegisterDevice is not implemented"))
 }
 
 func (UnimplementedPositionsServiceHandler) GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error) {
@@ -174,4 +205,8 @@ func (UnimplementedPositionsServiceHandler) GetGroup(context.Context, *connect.R
 
 func (UnimplementedPositionsServiceHandler) GetLatestGroupPositions(context.Context, *connect.Request[v1.GetLatestGroupPositionsRequest]) (*connect.Response[v1.GetLatestGroupPositionsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.GetLatestGroupPositions is not implemented"))
+}
+
+func (UnimplementedPositionsServiceHandler) SendPositions(context.Context, *connect.Request[v1.SendPositionsRequest]) (*connect.Response[v1.SendPositionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.SendPositions is not implemented"))
 }

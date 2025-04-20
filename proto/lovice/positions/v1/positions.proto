@@ -10,8 +10,10 @@ import "lovice/types/v1/user.proto";
 
 // Service for managing device positions
 service PositionsService {
-  // Send multiple device position updates
-  rpc SendPositions(SendPositionsRequest) returns (SendPositionsResponse) {}
+  // Register the user's device with the backend
+  //
+  // This needs to be called before any device positions are sent.
+  rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceResponse) {}
 
   // Get a group by id
   // Returns user data and their devices
@@ -20,6 +22,30 @@ service PositionsService {
   // Get positions for a group
   // Use GetGroup to get user data and relate it to the positions
   rpc GetLatestGroupPositions(GetLatestGroupPositionsRequest) returns (GetLatestGroupPositionsResponse) {}
+
+  // Send multiple device position updates
+  rpc SendPositions(SendPositionsRequest) returns (SendPositionsResponse) {}
+}
+
+// Request message for registering a device
+//
+// The device ID should be the private device ID, as the server
+// hashes it with SHA-256 to after receiving it to
+// prevent spoofing and ensure privacy.
+//
+// The private device ID is defined by the client
+// and can be any kind of identifier, including but
+// not limited to a hash of an internal device ID.
+message RegisterDeviceRequest {
+  types.v1.Device device = 1;
+}
+
+// Response message for registering a device
+//
+// The public device ID is the hashed (SHA-256) device ID
+// which is used to identify the device in the backend.
+message RegisterDeviceResponse {
+  string public_device_id = 1;
 }
 
 // Request message for sending multiple device positions
