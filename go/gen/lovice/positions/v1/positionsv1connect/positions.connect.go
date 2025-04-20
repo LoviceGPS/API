@@ -36,6 +36,12 @@ const (
 	// PositionsServiceRegisterDeviceProcedure is the fully-qualified name of the PositionsService's
 	// RegisterDevice RPC.
 	PositionsServiceRegisterDeviceProcedure = "/lovice.positions.v1.PositionsService/RegisterDevice"
+	// PositionsServiceCreateGroupProcedure is the fully-qualified name of the PositionsService's
+	// CreateGroup RPC.
+	PositionsServiceCreateGroupProcedure = "/lovice.positions.v1.PositionsService/CreateGroup"
+	// PositionsServiceJoinGroupProcedure is the fully-qualified name of the PositionsService's
+	// JoinGroup RPC.
+	PositionsServiceJoinGroupProcedure = "/lovice.positions.v1.PositionsService/JoinGroup"
 	// PositionsServiceGetGroupProcedure is the fully-qualified name of the PositionsService's GetGroup
 	// RPC.
 	PositionsServiceGetGroupProcedure = "/lovice.positions.v1.PositionsService/GetGroup"
@@ -53,6 +59,10 @@ type PositionsServiceClient interface {
 	//
 	// This needs to be called before any device positions are sent.
 	RegisterDevice(context.Context, *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error)
+	// Create a new group
+	CreateGroup(context.Context, *connect.Request[v1.CreateGroupRequest]) (*connect.Response[v1.CreateGroupResponse], error)
+	// Join a group with a secret
+	JoinGroup(context.Context, *connect.Request[v1.JoinGroupRequest]) (*connect.Response[v1.JoinGroupResponse], error)
 	// Get a group by id
 	// Returns user data and their devices
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
@@ -80,6 +90,18 @@ func NewPositionsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(positionsServiceMethods.ByName("RegisterDevice")),
 			connect.WithClientOptions(opts...),
 		),
+		createGroup: connect.NewClient[v1.CreateGroupRequest, v1.CreateGroupResponse](
+			httpClient,
+			baseURL+PositionsServiceCreateGroupProcedure,
+			connect.WithSchema(positionsServiceMethods.ByName("CreateGroup")),
+			connect.WithClientOptions(opts...),
+		),
+		joinGroup: connect.NewClient[v1.JoinGroupRequest, v1.JoinGroupResponse](
+			httpClient,
+			baseURL+PositionsServiceJoinGroupProcedure,
+			connect.WithSchema(positionsServiceMethods.ByName("JoinGroup")),
+			connect.WithClientOptions(opts...),
+		),
 		getGroup: connect.NewClient[v1.GetGroupRequest, v1.GetGroupResponse](
 			httpClient,
 			baseURL+PositionsServiceGetGroupProcedure,
@@ -104,6 +126,8 @@ func NewPositionsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 // positionsServiceClient implements PositionsServiceClient.
 type positionsServiceClient struct {
 	registerDevice          *connect.Client[v1.RegisterDeviceRequest, v1.RegisterDeviceResponse]
+	createGroup             *connect.Client[v1.CreateGroupRequest, v1.CreateGroupResponse]
+	joinGroup               *connect.Client[v1.JoinGroupRequest, v1.JoinGroupResponse]
 	getGroup                *connect.Client[v1.GetGroupRequest, v1.GetGroupResponse]
 	getLatestGroupPositions *connect.Client[v1.GetLatestGroupPositionsRequest, v1.GetLatestGroupPositionsResponse]
 	sendPositions           *connect.Client[v1.SendPositionsRequest, v1.SendPositionsResponse]
@@ -112,6 +136,16 @@ type positionsServiceClient struct {
 // RegisterDevice calls lovice.positions.v1.PositionsService.RegisterDevice.
 func (c *positionsServiceClient) RegisterDevice(ctx context.Context, req *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error) {
 	return c.registerDevice.CallUnary(ctx, req)
+}
+
+// CreateGroup calls lovice.positions.v1.PositionsService.CreateGroup.
+func (c *positionsServiceClient) CreateGroup(ctx context.Context, req *connect.Request[v1.CreateGroupRequest]) (*connect.Response[v1.CreateGroupResponse], error) {
+	return c.createGroup.CallUnary(ctx, req)
+}
+
+// JoinGroup calls lovice.positions.v1.PositionsService.JoinGroup.
+func (c *positionsServiceClient) JoinGroup(ctx context.Context, req *connect.Request[v1.JoinGroupRequest]) (*connect.Response[v1.JoinGroupResponse], error) {
+	return c.joinGroup.CallUnary(ctx, req)
 }
 
 // GetGroup calls lovice.positions.v1.PositionsService.GetGroup.
@@ -135,6 +169,10 @@ type PositionsServiceHandler interface {
 	//
 	// This needs to be called before any device positions are sent.
 	RegisterDevice(context.Context, *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error)
+	// Create a new group
+	CreateGroup(context.Context, *connect.Request[v1.CreateGroupRequest]) (*connect.Response[v1.CreateGroupResponse], error)
+	// Join a group with a secret
+	JoinGroup(context.Context, *connect.Request[v1.JoinGroupRequest]) (*connect.Response[v1.JoinGroupResponse], error)
 	// Get a group by id
 	// Returns user data and their devices
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
@@ -156,6 +194,18 @@ func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.Han
 		PositionsServiceRegisterDeviceProcedure,
 		svc.RegisterDevice,
 		connect.WithSchema(positionsServiceMethods.ByName("RegisterDevice")),
+		connect.WithHandlerOptions(opts...),
+	)
+	positionsServiceCreateGroupHandler := connect.NewUnaryHandler(
+		PositionsServiceCreateGroupProcedure,
+		svc.CreateGroup,
+		connect.WithSchema(positionsServiceMethods.ByName("CreateGroup")),
+		connect.WithHandlerOptions(opts...),
+	)
+	positionsServiceJoinGroupHandler := connect.NewUnaryHandler(
+		PositionsServiceJoinGroupProcedure,
+		svc.JoinGroup,
+		connect.WithSchema(positionsServiceMethods.ByName("JoinGroup")),
 		connect.WithHandlerOptions(opts...),
 	)
 	positionsServiceGetGroupHandler := connect.NewUnaryHandler(
@@ -180,6 +230,10 @@ func NewPositionsServiceHandler(svc PositionsServiceHandler, opts ...connect.Han
 		switch r.URL.Path {
 		case PositionsServiceRegisterDeviceProcedure:
 			positionsServiceRegisterDeviceHandler.ServeHTTP(w, r)
+		case PositionsServiceCreateGroupProcedure:
+			positionsServiceCreateGroupHandler.ServeHTTP(w, r)
+		case PositionsServiceJoinGroupProcedure:
+			positionsServiceJoinGroupHandler.ServeHTTP(w, r)
 		case PositionsServiceGetGroupProcedure:
 			positionsServiceGetGroupHandler.ServeHTTP(w, r)
 		case PositionsServiceGetLatestGroupPositionsProcedure:
@@ -197,6 +251,14 @@ type UnimplementedPositionsServiceHandler struct{}
 
 func (UnimplementedPositionsServiceHandler) RegisterDevice(context.Context, *connect.Request[v1.RegisterDeviceRequest]) (*connect.Response[v1.RegisterDeviceResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.RegisterDevice is not implemented"))
+}
+
+func (UnimplementedPositionsServiceHandler) CreateGroup(context.Context, *connect.Request[v1.CreateGroupRequest]) (*connect.Response[v1.CreateGroupResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.CreateGroup is not implemented"))
+}
+
+func (UnimplementedPositionsServiceHandler) JoinGroup(context.Context, *connect.Request[v1.JoinGroupRequest]) (*connect.Response[v1.JoinGroupResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lovice.positions.v1.PositionsService.JoinGroup is not implemented"))
 }
 
 func (UnimplementedPositionsServiceHandler) GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error) {

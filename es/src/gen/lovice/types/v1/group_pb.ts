@@ -10,29 +10,36 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/group.proto.
  */
 export const file_lovice_types_v1_group: GenFile = /*@__PURE__*/
-  fileDesc("Chtsb3ZpY2UvdHlwZXMvdjEvZ3JvdXAucHJvdG8SD2xvdmljZS50eXBlcy52MSJICgVHcm91cBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhAKCHVzZXJfaWRzGAQgAygJQr0BChNjb20ubG92aWNlLnR5cGVzLnYxQgpHcm91cFByb3RvUAFaPGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvdHlwZXMvdjE7dHlwZXN2MaICA0xUWKoCD0xvdmljZS5UeXBlcy5WMcoCD0xvdmljZVxUeXBlc1xWMeICG0xvdmljZVxUeXBlc1xWMVxHUEJNZXRhZGF0YeoCEUxvdmljZTo6VHlwZXM6OlYxYgZwcm90bzM");
+  fileDesc("Chtsb3ZpY2UvdHlwZXMvdjEvZ3JvdXAucHJvdG8SD2xvdmljZS50eXBlcy52MSJ0CgVHcm91cBIKCgJpZBgBIAEoCRIVCg1vd25lcl91c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSGAoLZGVzY3JpcHRpb24YBCABKAlIAIgBARIQCgh1c2VyX2lkcxgFIAMoCUIOCgxfZGVzY3JpcHRpb24iSAoPR3JvdXBXaXRoU2VjcmV0EiUKBWdyb3VwGAEgASgLMhYubG92aWNlLnR5cGVzLnYxLkdyb3VwEg4KBnNlY3JldBgCIAEoCUK9AQoTY29tLmxvdmljZS50eXBlcy52MUIKR3JvdXBQcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z");
 
 /**
  * @generated from message lovice.types.v1.Group
  */
 export type Group = Message<"lovice.types.v1.Group"> & {
   /**
+   * A random ULID string
+   *
    * @generated from field: string id = 1;
    */
   id: string;
 
   /**
-   * @generated from field: string name = 2;
+   * @generated from field: string owner_user_id = 2;
+   */
+  ownerUserId: string;
+
+  /**
+   * @generated from field: string name = 3;
    */
   name: string;
 
   /**
-   * @generated from field: string description = 3;
+   * @generated from field: optional string description = 4;
    */
-  description: string;
+  description?: string;
 
   /**
-   * @generated from field: repeated string user_ids = 4;
+   * @generated from field: repeated string user_ids = 5;
    */
   userIds: string[];
 };
@@ -43,4 +50,32 @@ export type Group = Message<"lovice.types.v1.Group"> & {
  */
 export const GroupSchema: GenMessage<Group> = /*@__PURE__*/
   messageDesc(file_lovice_types_v1_group, 0);
+
+/**
+ * Used to store the group with its corresponding
+ * secret. This separation makes sure that, when
+ * sending out the group data, the secret is not exposed.
+ *
+ * The secret is supposed to be a random string.
+ *
+ * @generated from message lovice.types.v1.GroupWithSecret
+ */
+export type GroupWithSecret = Message<"lovice.types.v1.GroupWithSecret"> & {
+  /**
+   * @generated from field: lovice.types.v1.Group group = 1;
+   */
+  group?: Group;
+
+  /**
+   * @generated from field: string secret = 2;
+   */
+  secret: string;
+};
+
+/**
+ * Describes the message lovice.types.v1.GroupWithSecret.
+ * Use `create(GroupWithSecretSchema)` to create a new message.
+ */
+export const GroupWithSecretSchema: GenMessage<GroupWithSecret> = /*@__PURE__*/
+  messageDesc(file_lovice_types_v1_group, 1);
 

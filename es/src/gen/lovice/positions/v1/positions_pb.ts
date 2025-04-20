@@ -8,7 +8,7 @@ import type { Device } from "../../types/v1/device_pb";
 import { file_lovice_types_v1_device } from "../../types/v1/device_pb";
 import type { DevicePositions } from "../../types/v1/device_positions_pb";
 import { file_lovice_types_v1_device_positions } from "../../types/v1/device_positions_pb";
-import type { Group } from "../../types/v1/group_pb";
+import type { Group, GroupWithSecret } from "../../types/v1/group_pb";
 import { file_lovice_types_v1_group } from "../../types/v1/group_pb";
 import type { GroupPositions } from "../../types/v1/group_positions_pb";
 import { file_lovice_types_v1_group_positions } from "../../types/v1/group_positions_pb";
@@ -20,7 +20,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/positions/v1/positions.proto.
  */
 export const file_lovice_positions_v1_positions: GenFile = /*@__PURE__*/
-  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJAChVSZWdpc3RlckRldmljZVJlcXVlc3QSJwoGZGV2aWNlGAEgASgLMhcubG92aWNlLnR5cGVzLnYxLkRldmljZSIyChZSZWdpc3RlckRldmljZVJlc3BvbnNlEhgKEHB1YmxpY19kZXZpY2VfaWQYASABKAkiSwoUU2VuZFBvc2l0aW9uc1JlcXVlc3QSMwoJcG9zaXRpb25zGAEgASgLMiAubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9ucyIXChVTZW5kUG9zaXRpb25zUmVzcG9uc2UiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIokBChBHZXRHcm91cFJlc3BvbnNlEiUKBWdyb3VwGAEgASgLMhYubG92aWNlLnR5cGVzLnYxLkdyb3VwEiQKBXVzZXJzGAIgAygLMhUubG92aWNlLnR5cGVzLnYxLlVzZXISKAoHZGV2aWNlcxgDIAMoCzIXLmxvdmljZS50eXBlcy52MS5EZXZpY2UiMgoeR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIlUKH0dldExhdGVzdEdyb3VwUG9zaXRpb25zUmVzcG9uc2USMgoJcG9zaXRpb25zGAEgASgLMh8ubG92aWNlLnR5cGVzLnYxLkdyb3VwUG9zaXRpb25zMs0DChBQb3NpdGlvbnNTZXJ2aWNlEmsKDlJlZ2lzdGVyRGV2aWNlEioubG92aWNlLnBvc2l0aW9ucy52MS5SZWdpc3RlckRldmljZVJlcXVlc3QaKy5sb3ZpY2UucG9zaXRpb25zLnYxLlJlZ2lzdGVyRGV2aWNlUmVzcG9uc2UiABJZCghHZXRHcm91cBIkLmxvdmljZS5wb3NpdGlvbnMudjEuR2V0R3JvdXBSZXF1ZXN0GiUubG92aWNlLnBvc2l0aW9ucy52MS5HZXRHcm91cFJlc3BvbnNlIgAShgEKF0dldExhdGVzdEdyb3VwUG9zaXRpb25zEjMubG92aWNlLnBvc2l0aW9ucy52MS5HZXRMYXRlc3RHcm91cFBvc2l0aW9uc1JlcXVlc3QaNC5sb3ZpY2UucG9zaXRpb25zLnYxLkdldExhdGVzdEdyb3VwUG9zaXRpb25zUmVzcG9uc2UiABJoCg1TZW5kUG9zaXRpb25zEikubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVxdWVzdBoqLmxvdmljZS5wb3NpdGlvbnMudjEuU2VuZFBvc2l0aW9uc1Jlc3BvbnNlIgBC3QEKF2NvbS5sb3ZpY2UucG9zaXRpb25zLnYxQg5Qb3NpdGlvbnNQcm90b1ABWkRnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3Bvc2l0aW9ucy92MTtwb3NpdGlvbnN2MaICA0xQWKoCE0xvdmljZS5Qb3NpdGlvbnMuVjHKAhNMb3ZpY2VcUG9zaXRpb25zXFYx4gIfTG92aWNlXFBvc2l0aW9uc1xWMVxHUEJNZXRhZGF0YeoCFUxvdmljZTo6UG9zaXRpb25zOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device, file_lovice_types_v1_device_positions, file_lovice_types_v1_group, file_lovice_types_v1_group_positions, file_lovice_types_v1_user]);
+  fileDesc("CiNsb3ZpY2UvcG9zaXRpb25zL3YxL3Bvc2l0aW9ucy5wcm90bxITbG92aWNlLnBvc2l0aW9ucy52MSJAChVSZWdpc3RlckRldmljZVJlcXVlc3QSJwoGZGV2aWNlGAEgASgLMhcubG92aWNlLnR5cGVzLnYxLkRldmljZSIyChZSZWdpc3RlckRldmljZVJlc3BvbnNlEhgKEHB1YmxpY19kZXZpY2VfaWQYASABKAkiTAoSQ3JlYXRlR3JvdXBSZXF1ZXN0EgwKBG5hbWUYASABKAkSGAoLZGVzY3JpcHRpb24YAiABKAlIAIgBAUIOCgxfZGVzY3JpcHRpb24iRgoTQ3JlYXRlR3JvdXBSZXNwb25zZRIvCgVncm91cBgBIAEoCzIgLmxvdmljZS50eXBlcy52MS5Hcm91cFdpdGhTZWNyZXQiNAoQSm9pbkdyb3VwUmVxdWVzdBIQCghncm91cF9pZBgBIAEoCRIOCgZzZWNyZXQYAiABKAkiOgoRSm9pbkdyb3VwUmVzcG9uc2USJQoFZ3JvdXAYASABKAsyFi5sb3ZpY2UudHlwZXMudjEuR3JvdXAiSwoUU2VuZFBvc2l0aW9uc1JlcXVlc3QSMwoJcG9zaXRpb25zGAEgASgLMiAubG92aWNlLnR5cGVzLnYxLkRldmljZVBvc2l0aW9ucyIXChVTZW5kUG9zaXRpb25zUmVzcG9uc2UiIwoPR2V0R3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIokBChBHZXRHcm91cFJlc3BvbnNlEiUKBWdyb3VwGAEgASgLMhYubG92aWNlLnR5cGVzLnYxLkdyb3VwEiQKBXVzZXJzGAIgAygLMhUubG92aWNlLnR5cGVzLnYxLlVzZXISKAoHZGV2aWNlcxgDIAMoCzIXLmxvdmljZS50eXBlcy52MS5EZXZpY2UiMgoeR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJIlUKH0dldExhdGVzdEdyb3VwUG9zaXRpb25zUmVzcG9uc2USMgoJcG9zaXRpb25zGAEgASgLMh8ubG92aWNlLnR5cGVzLnYxLkdyb3VwUG9zaXRpb25zMo8FChBQb3NpdGlvbnNTZXJ2aWNlEmsKDlJlZ2lzdGVyRGV2aWNlEioubG92aWNlLnBvc2l0aW9ucy52MS5SZWdpc3RlckRldmljZVJlcXVlc3QaKy5sb3ZpY2UucG9zaXRpb25zLnYxLlJlZ2lzdGVyRGV2aWNlUmVzcG9uc2UiABJiCgtDcmVhdGVHcm91cBInLmxvdmljZS5wb3NpdGlvbnMudjEuQ3JlYXRlR3JvdXBSZXF1ZXN0GigubG92aWNlLnBvc2l0aW9ucy52MS5DcmVhdGVHcm91cFJlc3BvbnNlIgASXAoJSm9pbkdyb3VwEiUubG92aWNlLnBvc2l0aW9ucy52MS5Kb2luR3JvdXBSZXF1ZXN0GiYubG92aWNlLnBvc2l0aW9ucy52MS5Kb2luR3JvdXBSZXNwb25zZSIAElkKCEdldEdyb3VwEiQubG92aWNlLnBvc2l0aW9ucy52MS5HZXRHcm91cFJlcXVlc3QaJS5sb3ZpY2UucG9zaXRpb25zLnYxLkdldEdyb3VwUmVzcG9uc2UiABKGAQoXR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnMSMy5sb3ZpY2UucG9zaXRpb25zLnYxLkdldExhdGVzdEdyb3VwUG9zaXRpb25zUmVxdWVzdBo0LmxvdmljZS5wb3NpdGlvbnMudjEuR2V0TGF0ZXN0R3JvdXBQb3NpdGlvbnNSZXNwb25zZSIAEmgKDVNlbmRQb3NpdGlvbnMSKS5sb3ZpY2UucG9zaXRpb25zLnYxLlNlbmRQb3NpdGlvbnNSZXF1ZXN0GioubG92aWNlLnBvc2l0aW9ucy52MS5TZW5kUG9zaXRpb25zUmVzcG9uc2UiAELdAQoXY29tLmxvdmljZS5wb3NpdGlvbnMudjFCDlBvc2l0aW9uc1Byb3RvUAFaRGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvcG9zaXRpb25zL3YxO3Bvc2l0aW9uc3YxogIDTFBYqgITTG92aWNlLlBvc2l0aW9ucy5WMcoCE0xvdmljZVxQb3NpdGlvbnNcVjHiAh9Mb3ZpY2VcUG9zaXRpb25zXFYxXEdQQk1ldGFkYXRh6gIVTG92aWNlOjpQb3NpdGlvbnM6OlYxYgZwcm90bzM", [file_lovice_types_v1_device, file_lovice_types_v1_device_positions, file_lovice_types_v1_group, file_lovice_types_v1_group_positions, file_lovice_types_v1_user]);
 
 /**
  * Request message for registering a device
@@ -72,6 +72,95 @@ export const RegisterDeviceResponseSchema: GenMessage<RegisterDeviceResponse> = 
   messageDesc(file_lovice_positions_v1_positions, 1);
 
 /**
+ * Request message for creating a group
+ *
+ * @generated from message lovice.positions.v1.CreateGroupRequest
+ */
+export type CreateGroupRequest = Message<"lovice.positions.v1.CreateGroupRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: optional string description = 2;
+   */
+  description?: string;
+};
+
+/**
+ * Describes the message lovice.positions.v1.CreateGroupRequest.
+ * Use `create(CreateGroupRequestSchema)` to create a new message.
+ */
+export const CreateGroupRequestSchema: GenMessage<CreateGroupRequest> = /*@__PURE__*/
+  messageDesc(file_lovice_positions_v1_positions, 2);
+
+/**
+ * Response message for creating a group
+ *
+ * The group is returned with a random key,
+ * which is the way for users to join the group
+ *
+ * @generated from message lovice.positions.v1.CreateGroupResponse
+ */
+export type CreateGroupResponse = Message<"lovice.positions.v1.CreateGroupResponse"> & {
+  /**
+   * @generated from field: lovice.types.v1.GroupWithSecret group = 1;
+   */
+  group?: GroupWithSecret;
+};
+
+/**
+ * Describes the message lovice.positions.v1.CreateGroupResponse.
+ * Use `create(CreateGroupResponseSchema)` to create a new message.
+ */
+export const CreateGroupResponseSchema: GenMessage<CreateGroupResponse> = /*@__PURE__*/
+  messageDesc(file_lovice_positions_v1_positions, 3);
+
+/**
+ * Request message for joining a group
+ *
+ * @generated from message lovice.positions.v1.JoinGroupRequest
+ */
+export type JoinGroupRequest = Message<"lovice.positions.v1.JoinGroupRequest"> & {
+  /**
+   * @generated from field: string group_id = 1;
+   */
+  groupId: string;
+
+  /**
+   * @generated from field: string secret = 2;
+   */
+  secret: string;
+};
+
+/**
+ * Describes the message lovice.positions.v1.JoinGroupRequest.
+ * Use `create(JoinGroupRequestSchema)` to create a new message.
+ */
+export const JoinGroupRequestSchema: GenMessage<JoinGroupRequest> = /*@__PURE__*/
+  messageDesc(file_lovice_positions_v1_positions, 4);
+
+/**
+ * Response message for joining a group
+ *
+ * @generated from message lovice.positions.v1.JoinGroupResponse
+ */
+export type JoinGroupResponse = Message<"lovice.positions.v1.JoinGroupResponse"> & {
+  /**
+   * @generated from field: lovice.types.v1.Group group = 1;
+   */
+  group?: Group;
+};
+
+/**
+ * Describes the message lovice.positions.v1.JoinGroupResponse.
+ * Use `create(JoinGroupResponseSchema)` to create a new message.
+ */
+export const JoinGroupResponseSchema: GenMessage<JoinGroupResponse> = /*@__PURE__*/
+  messageDesc(file_lovice_positions_v1_positions, 5);
+
+/**
  * Request message for sending multiple device positions
  *
  * You should use the private device ID, as the server
@@ -96,7 +185,7 @@ export type SendPositionsRequest = Message<"lovice.positions.v1.SendPositionsReq
  * Use `create(SendPositionsRequestSchema)` to create a new message.
  */
 export const SendPositionsRequestSchema: GenMessage<SendPositionsRequest> = /*@__PURE__*/
-  messageDesc(file_lovice_positions_v1_positions, 2);
+  messageDesc(file_lovice_positions_v1_positions, 6);
 
 /**
  * Response message for sending multiple device positions
@@ -111,7 +200,7 @@ export type SendPositionsResponse = Message<"lovice.positions.v1.SendPositionsRe
  * Use `create(SendPositionsResponseSchema)` to create a new message.
  */
 export const SendPositionsResponseSchema: GenMessage<SendPositionsResponse> = /*@__PURE__*/
-  messageDesc(file_lovice_positions_v1_positions, 3);
+  messageDesc(file_lovice_positions_v1_positions, 7);
 
 /**
  * Request message for getting a group
@@ -130,7 +219,7 @@ export type GetGroupRequest = Message<"lovice.positions.v1.GetGroupRequest"> & {
  * Use `create(GetGroupRequestSchema)` to create a new message.
  */
 export const GetGroupRequestSchema: GenMessage<GetGroupRequest> = /*@__PURE__*/
-  messageDesc(file_lovice_positions_v1_positions, 4);
+  messageDesc(file_lovice_positions_v1_positions, 8);
 
 /**
  * Response message for getting a group
@@ -162,7 +251,7 @@ export type GetGroupResponse = Message<"lovice.positions.v1.GetGroupResponse"> &
  * Use `create(GetGroupResponseSchema)` to create a new message.
  */
 export const GetGroupResponseSchema: GenMessage<GetGroupResponse> = /*@__PURE__*/
-  messageDesc(file_lovice_positions_v1_positions, 5);
+  messageDesc(file_lovice_positions_v1_positions, 9);
 
 /**
  * Request message for getting positions for a group
@@ -181,7 +270,7 @@ export type GetLatestGroupPositionsRequest = Message<"lovice.positions.v1.GetLat
  * Use `create(GetLatestGroupPositionsRequestSchema)` to create a new message.
  */
 export const GetLatestGroupPositionsRequestSchema: GenMessage<GetLatestGroupPositionsRequest> = /*@__PURE__*/
-  messageDesc(file_lovice_positions_v1_positions, 6);
+  messageDesc(file_lovice_positions_v1_positions, 10);
 
 /**
  * Response message for getting positions for a group
@@ -203,7 +292,7 @@ export type GetLatestGroupPositionsResponse = Message<"lovice.positions.v1.GetLa
  * Use `create(GetLatestGroupPositionsResponseSchema)` to create a new message.
  */
 export const GetLatestGroupPositionsResponseSchema: GenMessage<GetLatestGroupPositionsResponse> = /*@__PURE__*/
-  messageDesc(file_lovice_positions_v1_positions, 7);
+  messageDesc(file_lovice_positions_v1_positions, 11);
 
 /**
  * Service for managing device positions
@@ -222,6 +311,26 @@ export const PositionsService: GenService<{
     methodKind: "unary";
     input: typeof RegisterDeviceRequestSchema;
     output: typeof RegisterDeviceResponseSchema;
+  },
+  /**
+   * Create a new group
+   *
+   * @generated from rpc lovice.positions.v1.PositionsService.CreateGroup
+   */
+  createGroup: {
+    methodKind: "unary";
+    input: typeof CreateGroupRequestSchema;
+    output: typeof CreateGroupResponseSchema;
+  },
+  /**
+   * Join a group with a secret
+   *
+   * @generated from rpc lovice.positions.v1.PositionsService.JoinGroup
+   */
+  joinGroup: {
+    methodKind: "unary";
+    input: typeof JoinGroupRequestSchema;
+    output: typeof JoinGroupResponseSchema;
   },
   /**
    * Get a group by id

@@ -3,8 +3,20 @@ syntax = "proto3";
 package lovice.types.v1;
 
 message Group {
+  // A random ULID string
   string id = 1;
-  string name = 2;
-  string description = 3;
-  repeated string user_ids = 4;
+  string owner_user_id = 2;
+  string name = 3;
+  optional string description = 4;
+  repeated string user_ids = 5;
+}
+
+// Used to store the group with its corresponding
+// secret. This separation makes sure that, when
+// sending out the group data, the secret is not exposed.
+//
+// The secret is supposed to be a random string.
+message GroupWithSecret {
+  Group group = 1;
+  string secret = 2;
 }

@@ -15,6 +15,12 @@ service PositionsService {
   // This needs to be called before any device positions are sent.
   rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceResponse) {}
 
+  // Create a new group
+  rpc CreateGroup(CreateGroupRequest) returns (CreateGroupResponse) {}
+
+  // Join a group with a secret
+  rpc JoinGroup(JoinGroupRequest) returns (JoinGroupResponse) {}
+
   // Get a group by id
   // Returns user data and their devices
   rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
@@ -46,6 +52,31 @@ message RegisterDeviceRequest {
 // which is used to identify the device in the backend.
 message RegisterDeviceResponse {
   string public_device_id = 1;
+}
+
+// Request message for creating a group
+message CreateGroupRequest {
+  string name = 1;
+  optional string description = 2;
+}
+
+// Response message for creating a group
+//
+// The group is returned with a random key,
+// which is the way for users to join the group
+message CreateGroupResponse {
+  types.v1.GroupWithSecret group = 1;
+}
+
+// Request message for joining a group
+message JoinGroupRequest {
+  string group_id = 1;
+  string secret = 2;
+}
+
+// Response message for joining a group
+message JoinGroupResponse {
+  types.v1.Group group = 1;
 }
 
 // Request message for sending multiple device positions

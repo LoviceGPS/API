@@ -22,11 +22,13 @@ const (
 )
 
 type Group struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
-	UserIds       []string               `protobuf:"bytes,4,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// A random ULID string
+	Id            string   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	OwnerUserId   string   `protobuf:"bytes,2,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
+	Name          string   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description   *string  `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	UserIds       []string `protobuf:"bytes,5,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -68,6 +70,13 @@ func (x *Group) GetId() string {
 	return ""
 }
 
+func (x *Group) GetOwnerUserId() string {
+	if x != nil {
+		return x.OwnerUserId
+	}
+	return ""
+}
+
 func (x *Group) GetName() string {
 	if x != nil {
 		return x.Name
@@ -76,8 +85,8 @@ func (x *Group) GetName() string {
 }
 
 func (x *Group) GetDescription() string {
-	if x != nil {
-		return x.Description
+	if x != nil && x.Description != nil {
+		return *x.Description
 	}
 	return ""
 }
@@ -89,16 +98,78 @@ func (x *Group) GetUserIds() []string {
 	return nil
 }
 
+// Used to store the group with its corresponding
+// secret. This separation makes sure that, when
+// sending out the group data, the secret is not exposed.
+//
+// The secret is supposed to be a random string.
+type GroupWithSecret struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Group         *Group                 `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
+	Secret        string                 `protobuf:"bytes,2,opt,name=secret,proto3" json:"secret,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupWithSecret) Reset() {
+	*x = GroupWithSecret{}
+	mi := &file_lovice_types_v1_group_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupWithSecret) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupWithSecret) ProtoMessage() {}
+
+func (x *GroupWithSecret) ProtoReflect() protoreflect.Message {
+	mi := &file_lovice_types_v1_group_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupWithSecret.ProtoReflect.Descriptor instead.
+func (*GroupWithSecret) Descriptor() ([]byte, []int) {
+	return file_lovice_types_v1_group_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *GroupWithSecret) GetGroup() *Group {
+	if x != nil {
+		return x.Group
+	}
+	return nil
+}
+
+func (x *GroupWithSecret) GetSecret() string {
+	if x != nil {
+		return x.Secret
+	}
+	return ""
+}
+
 var File_lovice_types_v1_group_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_group_proto_rawDesc = "" +
 	"\n" +
-	"\x1blovice/types/v1/group.proto\x12\x0flovice.types.v1\"h\n" +
+	"\x1blovice/types/v1/group.proto\x12\x0flovice.types.v1\"\xa1\x01\n" +
 	"\x05Group\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x19\n" +
-	"\buser_ids\x18\x04 \x03(\tR\auserIdsB\xbd\x01\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
+	"\rowner_user_id\x18\x02 \x01(\tR\vownerUserId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12%\n" +
+	"\vdescription\x18\x04 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x19\n" +
+	"\buser_ids\x18\x05 \x03(\tR\auserIdsB\x0e\n" +
+	"\f_description\"W\n" +
+	"\x0fGroupWithSecret\x12,\n" +
+	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\x12\x16\n" +
+	"\x06secret\x18\x02 \x01(\tR\x06secretB\xbd\x01\n" +
 	"\x13com.lovice.types.v1B\n" +
 	"GroupProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
@@ -114,16 +185,18 @@ func file_lovice_types_v1_group_proto_rawDescGZIP() []byte {
 	return file_lovice_types_v1_group_proto_rawDescData
 }
 
-var file_lovice_types_v1_group_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_lovice_types_v1_group_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_lovice_types_v1_group_proto_goTypes = []any{
-	(*Group)(nil), // 0: lovice.types.v1.Group
+	(*Group)(nil),           // 0: lovice.types.v1.Group
+	(*GroupWithSecret)(nil), // 1: lovice.types.v1.GroupWithSecret
 }
 var file_lovice_types_v1_group_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: lovice.types.v1.GroupWithSecret.group:type_name -> lovice.types.v1.Group
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_lovice_types_v1_group_proto_init() }
@@ -131,13 +204,14 @@ func file_lovice_types_v1_group_proto_init() {
 	if File_lovice_types_v1_group_proto != nil {
 		return
 	}
+	file_lovice_types_v1_group_proto_msgTypes[0].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lovice_types_v1_group_proto_rawDesc), len(file_lovice_types_v1_group_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
