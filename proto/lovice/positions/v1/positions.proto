@@ -77,6 +77,8 @@ message JoinGroupRequest {
 // Response message for joining a group
 message JoinGroupResponse {
   types.v1.Group group = 1;
+  repeated types.v1.User users = 2;
+  repeated types.v1.Device devices = 3;
 }
 
 // Request message for sending multiple device positions

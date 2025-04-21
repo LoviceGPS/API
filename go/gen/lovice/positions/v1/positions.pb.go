@@ -281,6 +281,8 @@ func (x *JoinGroupRequest) GetSecret() string {
 type JoinGroupResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Group         *v1.Group              `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
+	Users         []*v1.User             `protobuf:"bytes,2,rep,name=users,proto3" json:"users,omitempty"`
+	Devices       []*v1.Device           `protobuf:"bytes,3,rep,name=devices,proto3" json:"devices,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -318,6 +320,20 @@ func (*JoinGroupResponse) Descriptor() ([]byte, []int) {
 func (x *JoinGroupResponse) GetGroup() *v1.Group {
 	if x != nil {
 		return x.Group
+	}
+	return nil
+}
+
+func (x *JoinGroupResponse) GetUsers() []*v1.User {
+	if x != nil {
+		return x.Users
+	}
+	return nil
+}
+
+func (x *JoinGroupResponse) GetDevices() []*v1.Device {
+	if x != nil {
+		return x.Devices
 	}
 	return nil
 }
@@ -631,9 +647,11 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x05group\x18\x01 \x01(\v2 .lovice.types.v1.GroupWithSecretR\x05group\"E\n" +
 	"\x10JoinGroupRequest\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x16\n" +
-	"\x06secret\x18\x02 \x01(\tR\x06secret\"A\n" +
+	"\x06secret\x18\x02 \x01(\tR\x06secret\"\xa1\x01\n" +
 	"\x11JoinGroupResponse\x12,\n" +
-	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\"V\n" +
+	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\x12+\n" +
+	"\x05users\x18\x02 \x03(\v2\x15.lovice.types.v1.UserR\x05users\x121\n" +
+	"\adevices\x18\x03 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\"V\n" +
 	"\x14SendPositionsRequest\x12>\n" +
 	"\tpositions\x18\x01 \x01(\v2 .lovice.types.v1.DevicePositionsR\tpositions\"\x17\n" +
 	"\x15SendPositionsResponse\",\n" +
@@ -685,36 +703,38 @@ var file_lovice_positions_v1_positions_proto_goTypes = []any{
 	(*v1.Device)(nil),                       // 12: lovice.types.v1.Device
 	(*v1.GroupWithSecret)(nil),              // 13: lovice.types.v1.GroupWithSecret
 	(*v1.Group)(nil),                        // 14: lovice.types.v1.Group
-	(*v1.DevicePositions)(nil),              // 15: lovice.types.v1.DevicePositions
-	(*v1.User)(nil),                         // 16: lovice.types.v1.User
+	(*v1.User)(nil),                         // 15: lovice.types.v1.User
+	(*v1.DevicePositions)(nil),              // 16: lovice.types.v1.DevicePositions
 	(*v1.GroupPositions)(nil),               // 17: lovice.types.v1.GroupPositions
 }
 var file_lovice_positions_v1_positions_proto_depIdxs = []int32{
 	12, // 0: lovice.positions.v1.RegisterDeviceRequest.device:type_name -> lovice.types.v1.Device
 	13, // 1: lovice.positions.v1.CreateGroupResponse.group:type_name -> lovice.types.v1.GroupWithSecret
 	14, // 2: lovice.positions.v1.JoinGroupResponse.group:type_name -> lovice.types.v1.Group
-	15, // 3: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositions
-	14, // 4: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
-	16, // 5: lovice.positions.v1.GetGroupResponse.users:type_name -> lovice.types.v1.User
-	12, // 6: lovice.positions.v1.GetGroupResponse.devices:type_name -> lovice.types.v1.Device
-	17, // 7: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.GroupPositions
-	0,  // 8: lovice.positions.v1.PositionsService.RegisterDevice:input_type -> lovice.positions.v1.RegisterDeviceRequest
-	2,  // 9: lovice.positions.v1.PositionsService.CreateGroup:input_type -> lovice.positions.v1.CreateGroupRequest
-	4,  // 10: lovice.positions.v1.PositionsService.JoinGroup:input_type -> lovice.positions.v1.JoinGroupRequest
-	8,  // 11: lovice.positions.v1.PositionsService.GetGroup:input_type -> lovice.positions.v1.GetGroupRequest
-	10, // 12: lovice.positions.v1.PositionsService.GetLatestGroupPositions:input_type -> lovice.positions.v1.GetLatestGroupPositionsRequest
-	6,  // 13: lovice.positions.v1.PositionsService.SendPositions:input_type -> lovice.positions.v1.SendPositionsRequest
-	1,  // 14: lovice.positions.v1.PositionsService.RegisterDevice:output_type -> lovice.positions.v1.RegisterDeviceResponse
-	3,  // 15: lovice.positions.v1.PositionsService.CreateGroup:output_type -> lovice.positions.v1.CreateGroupResponse
-	5,  // 16: lovice.positions.v1.PositionsService.JoinGroup:output_type -> lovice.positions.v1.JoinGroupResponse
-	9,  // 17: lovice.positions.v1.PositionsService.GetGroup:output_type -> lovice.positions.v1.GetGroupResponse
-	11, // 18: lovice.positions.v1.PositionsService.GetLatestGroupPositions:output_type -> lovice.positions.v1.GetLatestGroupPositionsResponse
-	7,  // 19: lovice.positions.v1.PositionsService.SendPositions:output_type -> lovice.positions.v1.SendPositionsResponse
-	14, // [14:20] is the sub-list for method output_type
-	8,  // [8:14] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	15, // 3: lovice.positions.v1.JoinGroupResponse.users:type_name -> lovice.types.v1.User
+	12, // 4: lovice.positions.v1.JoinGroupResponse.devices:type_name -> lovice.types.v1.Device
+	16, // 5: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositions
+	14, // 6: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
+	15, // 7: lovice.positions.v1.GetGroupResponse.users:type_name -> lovice.types.v1.User
+	12, // 8: lovice.positions.v1.GetGroupResponse.devices:type_name -> lovice.types.v1.Device
+	17, // 9: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.GroupPositions
+	0,  // 10: lovice.positions.v1.PositionsService.RegisterDevice:input_type -> lovice.positions.v1.RegisterDeviceRequest
+	2,  // 11: lovice.positions.v1.PositionsService.CreateGroup:input_type -> lovice.positions.v1.CreateGroupRequest
+	4,  // 12: lovice.positions.v1.PositionsService.JoinGroup:input_type -> lovice.positions.v1.JoinGroupRequest
+	8,  // 13: lovice.positions.v1.PositionsService.GetGroup:input_type -> lovice.positions.v1.GetGroupRequest
+	10, // 14: lovice.positions.v1.PositionsService.GetLatestGroupPositions:input_type -> lovice.positions.v1.GetLatestGroupPositionsRequest
+	6,  // 15: lovice.positions.v1.PositionsService.SendPositions:input_type -> lovice.positions.v1.SendPositionsRequest
+	1,  // 16: lovice.positions.v1.PositionsService.RegisterDevice:output_type -> lovice.positions.v1.RegisterDeviceResponse
+	3,  // 17: lovice.positions.v1.PositionsService.CreateGroup:output_type -> lovice.positions.v1.CreateGroupResponse
+	5,  // 18: lovice.positions.v1.PositionsService.JoinGroup:output_type -> lovice.positions.v1.JoinGroupResponse
+	9,  // 19: lovice.positions.v1.PositionsService.GetGroup:output_type -> lovice.positions.v1.GetGroupResponse
+	11, // 20: lovice.positions.v1.PositionsService.GetLatestGroupPositions:output_type -> lovice.positions.v1.GetLatestGroupPositionsResponse
+	7,  // 21: lovice.positions.v1.PositionsService.SendPositions:output_type -> lovice.positions.v1.SendPositionsResponse
+	16, // [16:22] is the sub-list for method output_type
+	10, // [10:16] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_lovice_positions_v1_positions_proto_init() }
