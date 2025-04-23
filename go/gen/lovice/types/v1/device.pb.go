@@ -23,7 +23,7 @@ const (
 
 type Device struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	PublicId      string                 `protobuf:"bytes,1,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -59,9 +59,9 @@ func (*Device) Descriptor() ([]byte, []int) {
 	return file_lovice_types_v1_device_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Device) GetId() string {
+func (x *Device) GetPublicId() string {
 	if x != nil {
-		return x.Id
+		return x.PublicId
 	}
 	return ""
 }
@@ -121,9 +121,9 @@ var File_lovice_types_v1_device_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_device_proto_rawDesc = "" +
 	"\n" +
-	"\x1clovice/types/v1/device.proto\x12\x0flovice.types.v1\",\n" +
-	"\x06Device\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x1clovice/types/v1/device.proto\x12\x0flovice.types.v1\"9\n" +
+	"\x06Device\x12\x1b\n" +
+	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"?\n" +
 	"\n" +
 	"DeviceList\x121\n" +

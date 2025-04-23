@@ -23,7 +23,7 @@ const (
 
 type Group struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// A random ULID string
+	// The group id is a random ULID string
 	Id            string   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	OwnerUserId   string   `protobuf:"bytes,2,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
 	Name          string   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
@@ -104,9 +104,10 @@ func (x *Group) GetUserIds() []string {
 //
 // The secret is supposed to be a random string.
 type GroupWithSecret struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Group         *Group                 `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
-	Secret        string                 `protobuf:"bytes,2,opt,name=secret,proto3" json:"secret,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Group *Group                 `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
+	// The group secret is a random string
+	Secret        string `protobuf:"bytes,2,opt,name=secret,proto3" json:"secret,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

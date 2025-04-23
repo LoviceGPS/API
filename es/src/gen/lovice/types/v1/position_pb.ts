@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/position.proto.
  */
 export const file_lovice_types_v1_position: GenFile = /*@__PURE__*/
-  fileDesc("Ch5sb3ZpY2UvdHlwZXMvdjEvcG9zaXRpb24ucHJvdG8SD2xvdmljZS50eXBlcy52MSKcAQoIUG9zaXRpb24SCgoCaWQYASABKAkSLQoJdGltZXN0YW1wGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIQCghsYXRpdHVkZRgDIAEoARIRCglsb25naXR1ZGUYBCABKAESEAoIYWx0aXR1ZGUYBSABKAESDQoFc3BlZWQYBiABKAESDwoHaGVhZGluZxgHIAEoAULAAQoTY29tLmxvdmljZS50eXBlcy52MUINUG9zaXRpb25Qcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("Ch5sb3ZpY2UvdHlwZXMvdjEvcG9zaXRpb24ucHJvdG8SD2xvdmljZS50eXBlcy52MSLJAQoIUG9zaXRpb24SCgoCaWQYASABKAkSLQoJdGltZXN0YW1wGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIQCghsYXRpdHVkZRgDIAEoARIRCglsb25naXR1ZGUYBCABKAESEAoIYWx0aXR1ZGUYBSABKAESDQoFc3BlZWQYBiABKAESDwoHaGVhZGluZxgHIAEoARIQCghhY2N1cmFjeRgIIAEoARIZChFhbHRpdHVkZV9hY2N1cmFjeRgJIAEoAULAAQoTY29tLmxvdmljZS50eXBlcy52MUINUG9zaXRpb25Qcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message lovice.types.v1.Position
@@ -54,6 +54,16 @@ export type Position = Message<"lovice.types.v1.Position"> & {
    * @generated from field: double heading = 7;
    */
   heading: number;
+
+  /**
+   * @generated from field: double accuracy = 8;
+   */
+  accuracy: number;
+
+  /**
+   * @generated from field: double altitude_accuracy = 9;
+   */
+  altitudeAccuracy: number;
 };
 
 /**

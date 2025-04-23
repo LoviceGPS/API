@@ -22,11 +22,11 @@ const (
 )
 
 type DevicePositions struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	Positions     []*Position            `protobuf:"bytes,2,rep,name=positions,proto3" json:"positions,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PublicDeviceId string                 `protobuf:"bytes,1,opt,name=public_device_id,json=publicDeviceId,proto3" json:"public_device_id,omitempty"`
+	Positions      []*Position            `protobuf:"bytes,2,rep,name=positions,proto3" json:"positions,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *DevicePositions) Reset() {
@@ -59,9 +59,9 @@ func (*DevicePositions) Descriptor() ([]byte, []int) {
 	return file_lovice_types_v1_device_positions_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *DevicePositions) GetDeviceId() string {
+func (x *DevicePositions) GetPublicDeviceId() string {
 	if x != nil {
-		return x.DeviceId
+		return x.PublicDeviceId
 	}
 	return ""
 }
@@ -123,9 +123,9 @@ var File_lovice_types_v1_device_positions_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_device_positions_proto_rawDesc = "" +
 	"\n" +
-	"&lovice/types/v1/device_positions.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"g\n" +
-	"\x0fDevicePositions\x12\x1b\n" +
-	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x127\n" +
+	"&lovice/types/v1/device_positions.proto\x12\x0flovice.types.v1\x1a\x1elovice/types/v1/position.proto\"t\n" +
+	"\x0fDevicePositions\x12(\n" +
+	"\x10public_device_id\x18\x01 \x01(\tR\x0epublicDeviceId\x127\n" +
 	"\tpositions\x18\x02 \x03(\v2\x19.lovice.types.v1.PositionR\tpositions\"b\n" +
 	"\x13DevicePositionsList\x12K\n" +
 	"\x10device_positions\x18\x01 \x03(\v2 .lovice.types.v1.DevicePositionsR\x0fdevicePositionsB\xc7\x01\n" +

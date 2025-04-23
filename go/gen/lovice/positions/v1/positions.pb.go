@@ -340,18 +340,21 @@ func (x *JoinGroupResponse) GetDevices() []*v1.Device {
 
 // Request message for sending multiple device positions
 //
-// You should use the private device ID, as the server
-// hashes it with SHA-256 to after receiving it to
-// prevent spoofing and ensure privacy.
+// The server hashes the private_device_id with SHA-256
+// and checks it against the device id in the message.
+//
+// This is used to prevent devices from pretending they
+// are another device (spoofing)
 //
 // The private device ID is defined by the client
 // and can be any kind of identifier, including but
 // not limited to a hash of an internal device ID.
 type SendPositionsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     *v1.DevicePositions    `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState       `protogen:"open.v1"`
+	PrivateDeviceId string                       `protobuf:"bytes,1,opt,name=private_device_id,json=privateDeviceId,proto3" json:"private_device_id,omitempty"`
+	Positions       *v1.EncryptedDevicePositions `protobuf:"bytes,2,opt,name=positions,proto3" json:"positions,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *SendPositionsRequest) Reset() {
@@ -384,7 +387,14 @@ func (*SendPositionsRequest) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *SendPositionsRequest) GetPositions() *v1.DevicePositions {
+func (x *SendPositionsRequest) GetPrivateDeviceId() string {
+	if x != nil {
+		return x.PrivateDeviceId
+	}
+	return ""
+}
+
+func (x *SendPositionsRequest) GetPositions() *v1.EncryptedDevicePositions {
 	if x != nil {
 		return x.Positions
 	}
@@ -587,8 +597,8 @@ func (x *GetLatestGroupPositionsRequest) GetGroupId() string {
 // The device IDs are hashed with SHA-256
 // to prevent spoofing and ensure privacy.
 type GetLatestGroupPositionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     *v1.GroupPositions     `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Positions     *v1.EncryptedGroupPositions `protobuf:"bytes,1,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -623,7 +633,7 @@ func (*GetLatestGroupPositionsResponse) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *GetLatestGroupPositionsResponse) GetPositions() *v1.GroupPositions {
+func (x *GetLatestGroupPositionsResponse) GetPositions() *v1.EncryptedGroupPositions {
 	if x != nil {
 		return x.Positions
 	}
@@ -634,7 +644,7 @@ var File_lovice_positions_v1_positions_proto protoreflect.FileDescriptor
 
 const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\n" +
-	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a&lovice/types/v1/device_positions.proto\x1a\x1blovice/types/v1/group.proto\x1a%lovice/types/v1/group_positions.proto\x1a\x1alovice/types/v1/user.proto\"H\n" +
+	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a0lovice/types/v1/encrypted_device_positions.proto\x1a/lovice/types/v1/encrypted_group_positions.proto\x1a\x1blovice/types/v1/group.proto\x1a\x1alovice/types/v1/user.proto\"H\n" +
 	"\x15RegisterDeviceRequest\x12/\n" +
 	"\x06device\x18\x01 \x01(\v2\x17.lovice.types.v1.DeviceR\x06device\"B\n" +
 	"\x16RegisterDeviceResponse\x12(\n" +
@@ -651,9 +661,10 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x11JoinGroupResponse\x12,\n" +
 	"\x05group\x18\x01 \x01(\v2\x16.lovice.types.v1.GroupR\x05group\x12+\n" +
 	"\x05users\x18\x02 \x03(\v2\x15.lovice.types.v1.UserR\x05users\x121\n" +
-	"\adevices\x18\x03 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\"V\n" +
-	"\x14SendPositionsRequest\x12>\n" +
-	"\tpositions\x18\x01 \x01(\v2 .lovice.types.v1.DevicePositionsR\tpositions\"\x17\n" +
+	"\adevices\x18\x03 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\"\x8b\x01\n" +
+	"\x14SendPositionsRequest\x12*\n" +
+	"\x11private_device_id\x18\x01 \x01(\tR\x0fprivateDeviceId\x12G\n" +
+	"\tpositions\x18\x02 \x01(\v2).lovice.types.v1.EncryptedDevicePositionsR\tpositions\"\x17\n" +
 	"\x15SendPositionsResponse\",\n" +
 	"\x0fGetGroupRequest\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\xa0\x01\n" +
@@ -662,9 +673,9 @@ const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\x05users\x18\x02 \x03(\v2\x15.lovice.types.v1.UserR\x05users\x121\n" +
 	"\adevices\x18\x03 \x03(\v2\x17.lovice.types.v1.DeviceR\adevices\";\n" +
 	"\x1eGetLatestGroupPositionsRequest\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"`\n" +
-	"\x1fGetLatestGroupPositionsResponse\x12=\n" +
-	"\tpositions\x18\x01 \x01(\v2\x1f.lovice.types.v1.GroupPositionsR\tpositions2\x8f\x05\n" +
+	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"i\n" +
+	"\x1fGetLatestGroupPositionsResponse\x12F\n" +
+	"\tpositions\x18\x01 \x01(\v2(.lovice.types.v1.EncryptedGroupPositionsR\tpositions2\x8f\x05\n" +
 	"\x10PositionsService\x12k\n" +
 	"\x0eRegisterDevice\x12*.lovice.positions.v1.RegisterDeviceRequest\x1a+.lovice.positions.v1.RegisterDeviceResponse\"\x00\x12b\n" +
 	"\vCreateGroup\x12'.lovice.positions.v1.CreateGroupRequest\x1a(.lovice.positions.v1.CreateGroupResponse\"\x00\x12\\\n" +
@@ -704,8 +715,8 @@ var file_lovice_positions_v1_positions_proto_goTypes = []any{
 	(*v1.GroupWithSecret)(nil),              // 13: lovice.types.v1.GroupWithSecret
 	(*v1.Group)(nil),                        // 14: lovice.types.v1.Group
 	(*v1.User)(nil),                         // 15: lovice.types.v1.User
-	(*v1.DevicePositions)(nil),              // 16: lovice.types.v1.DevicePositions
-	(*v1.GroupPositions)(nil),               // 17: lovice.types.v1.GroupPositions
+	(*v1.EncryptedDevicePositions)(nil),     // 16: lovice.types.v1.EncryptedDevicePositions
+	(*v1.EncryptedGroupPositions)(nil),      // 17: lovice.types.v1.EncryptedGroupPositions
 }
 var file_lovice_positions_v1_positions_proto_depIdxs = []int32{
 	12, // 0: lovice.positions.v1.RegisterDeviceRequest.device:type_name -> lovice.types.v1.Device
@@ -713,11 +724,11 @@ var file_lovice_positions_v1_positions_proto_depIdxs = []int32{
 	14, // 2: lovice.positions.v1.JoinGroupResponse.group:type_name -> lovice.types.v1.Group
 	15, // 3: lovice.positions.v1.JoinGroupResponse.users:type_name -> lovice.types.v1.User
 	12, // 4: lovice.positions.v1.JoinGroupResponse.devices:type_name -> lovice.types.v1.Device
-	16, // 5: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.DevicePositions
+	16, // 5: lovice.positions.v1.SendPositionsRequest.positions:type_name -> lovice.types.v1.EncryptedDevicePositions
 	14, // 6: lovice.positions.v1.GetGroupResponse.group:type_name -> lovice.types.v1.Group
 	15, // 7: lovice.positions.v1.GetGroupResponse.users:type_name -> lovice.types.v1.User
 	12, // 8: lovice.positions.v1.GetGroupResponse.devices:type_name -> lovice.types.v1.Device
-	17, // 9: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.GroupPositions
+	17, // 9: lovice.positions.v1.GetLatestGroupPositionsResponse.positions:type_name -> lovice.types.v1.EncryptedGroupPositions
 	0,  // 10: lovice.positions.v1.PositionsService.RegisterDevice:input_type -> lovice.positions.v1.RegisterDeviceRequest
 	2,  // 11: lovice.positions.v1.PositionsService.CreateGroup:input_type -> lovice.positions.v1.CreateGroupRequest
 	4,  // 12: lovice.positions.v1.PositionsService.JoinGroup:input_type -> lovice.positions.v1.JoinGroupRequest

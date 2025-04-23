@@ -7,9 +7,12 @@ import "google/protobuf/timestamp.proto";
 message Position {
   string id = 1; // Position ID, to prevent duplicates
   google.protobuf.Timestamp timestamp = 2;
+
   double latitude = 3;
   double longitude = 4;
   double altitude = 5;
   double speed = 6;
   double heading = 7;
+  double accuracy = 8;
+  double altitude_accuracy = 9;
 }

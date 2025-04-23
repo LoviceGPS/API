@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package lovice.types.v1;
+
+// encrypted_data contains an encrypted
+// lovice.types.v1.Position type
+message EncryptedPosition {
+  string id = 1;
+  bytes encrypted_data = 2;
+}

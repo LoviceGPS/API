@@ -12,16 +12,16 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/device_positions.proto.
  */
 export const file_lovice_types_v1_device_positions: GenFile = /*@__PURE__*/
-  fileDesc("CiZsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlX3Bvc2l0aW9ucy5wcm90bxIPbG92aWNlLnR5cGVzLnYxIlIKD0RldmljZVBvc2l0aW9ucxIRCglkZXZpY2VfaWQYASABKAkSLAoJcG9zaXRpb25zGAIgAygLMhkubG92aWNlLnR5cGVzLnYxLlBvc2l0aW9uIlEKE0RldmljZVBvc2l0aW9uc0xpc3QSOgoQZGV2aWNlX3Bvc2l0aW9ucxgBIAMoCzIgLmxvdmljZS50eXBlcy52MS5EZXZpY2VQb3NpdGlvbnNCxwEKE2NvbS5sb3ZpY2UudHlwZXMudjFCFERldmljZVBvc2l0aW9uc1Byb3RvUAFaPGdpdGxhYi5jb20vZGV2aWNlLWxvY2F0b3IvYXBpL2dvL2dlbi9sb3ZpY2UvdHlwZXMvdjE7dHlwZXN2MaICA0xUWKoCD0xvdmljZS5UeXBlcy5WMcoCD0xvdmljZVxUeXBlc1xWMeICG0xvdmljZVxUeXBlc1xWMVxHUEJNZXRhZGF0YeoCEUxvdmljZTo6VHlwZXM6OlYxYgZwcm90bzM", [file_lovice_types_v1_position]);
+  fileDesc("CiZsb3ZpY2UvdHlwZXMvdjEvZGV2aWNlX3Bvc2l0aW9ucy5wcm90bxIPbG92aWNlLnR5cGVzLnYxIlkKD0RldmljZVBvc2l0aW9ucxIYChBwdWJsaWNfZGV2aWNlX2lkGAEgASgJEiwKCXBvc2l0aW9ucxgCIAMoCzIZLmxvdmljZS50eXBlcy52MS5Qb3NpdGlvbiJRChNEZXZpY2VQb3NpdGlvbnNMaXN0EjoKEGRldmljZV9wb3NpdGlvbnMYASADKAsyIC5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25zQscBChNjb20ubG92aWNlLnR5cGVzLnYxQhREZXZpY2VQb3NpdGlvbnNQcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_lovice_types_v1_position]);
 
 /**
  * @generated from message lovice.types.v1.DevicePositions
  */
 export type DevicePositions = Message<"lovice.types.v1.DevicePositions"> & {
   /**
-   * @generated from field: string device_id = 1;
+   * @generated from field: string public_device_id = 1;
    */
-  deviceId: string;
+  publicDeviceId: string;
 
   /**
    * @generated from field: repeated lovice.types.v1.Position positions = 2;

@@ -17,7 +17,7 @@ export const file_lovice_types_v1_group: GenFile = /*@__PURE__*/
  */
 export type Group = Message<"lovice.types.v1.Group"> & {
   /**
-   * A random ULID string
+   * The group id is a random ULID string
    *
    * @generated from field: string id = 1;
    */
@@ -67,6 +67,8 @@ export type GroupWithSecret = Message<"lovice.types.v1.GroupWithSecret"> & {
   group?: Group;
 
   /**
+   * The group secret is a random string
+   *
    * @generated from field: string secret = 2;
    */
   secret: string;

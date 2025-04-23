@@ -23,16 +23,18 @@ const (
 )
 
 type Position struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"` // Position ID, to prevent duplicates
-	Timestamp     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	Latitude      float64                `protobuf:"fixed64,3,opt,name=latitude,proto3" json:"latitude,omitempty"`
-	Longitude     float64                `protobuf:"fixed64,4,opt,name=longitude,proto3" json:"longitude,omitempty"`
-	Altitude      float64                `protobuf:"fixed64,5,opt,name=altitude,proto3" json:"altitude,omitempty"`
-	Speed         float64                `protobuf:"fixed64,6,opt,name=speed,proto3" json:"speed,omitempty"`
-	Heading       float64                `protobuf:"fixed64,7,opt,name=heading,proto3" json:"heading,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"` // Position ID, to prevent duplicates
+	Timestamp        *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	Latitude         float64                `protobuf:"fixed64,3,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude        float64                `protobuf:"fixed64,4,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Altitude         float64                `protobuf:"fixed64,5,opt,name=altitude,proto3" json:"altitude,omitempty"`
+	Speed            float64                `protobuf:"fixed64,6,opt,name=speed,proto3" json:"speed,omitempty"`
+	Heading          float64                `protobuf:"fixed64,7,opt,name=heading,proto3" json:"heading,omitempty"`
+	Accuracy         float64                `protobuf:"fixed64,8,opt,name=accuracy,proto3" json:"accuracy,omitempty"`
+	AltitudeAccuracy float64                `protobuf:"fixed64,9,opt,name=altitude_accuracy,json=altitudeAccuracy,proto3" json:"altitude_accuracy,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Position) Reset() {
@@ -114,11 +116,25 @@ func (x *Position) GetHeading() float64 {
 	return 0
 }
 
+func (x *Position) GetAccuracy() float64 {
+	if x != nil {
+		return x.Accuracy
+	}
+	return 0
+}
+
+func (x *Position) GetAltitudeAccuracy() float64 {
+	if x != nil {
+		return x.AltitudeAccuracy
+	}
+	return 0
+}
+
 var File_lovice_types_v1_position_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_position_proto_rawDesc = "" +
 	"\n" +
-	"\x1elovice/types/v1/position.proto\x12\x0flovice.types.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xda\x01\n" +
+	"\x1elovice/types/v1/position.proto\x12\x0flovice.types.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa3\x02\n" +
 	"\bPosition\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x128\n" +
 	"\ttimestamp\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12\x1a\n" +
@@ -126,7 +142,9 @@ const file_lovice_types_v1_position_proto_rawDesc = "" +
 	"\tlongitude\x18\x04 \x01(\x01R\tlongitude\x12\x1a\n" +
 	"\baltitude\x18\x05 \x01(\x01R\baltitude\x12\x14\n" +
 	"\x05speed\x18\x06 \x01(\x01R\x05speed\x12\x18\n" +
-	"\aheading\x18\a \x01(\x01R\aheadingB\xc0\x01\n" +
+	"\aheading\x18\a \x01(\x01R\aheading\x12\x1a\n" +
+	"\baccuracy\x18\b \x01(\x01R\baccuracy\x12+\n" +
+	"\x11altitude_accuracy\x18\t \x01(\x01R\x10altitudeAccuracyB\xc0\x01\n" +
 	"\x13com.lovice.types.v1B\rPositionProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (

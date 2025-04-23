@@ -3,7 +3,7 @@ syntax = "proto3";
 package lovice.types.v1;
 
 message Group {
-  // A random ULID string
+  // The group id is a random ULID string
   string id = 1;
   string owner_user_id = 2;
   string name = 3;
@@ -18,5 +18,7 @@ message Group {
 // The secret is supposed to be a random string.
 message GroupWithSecret {
   Group group = 1;
+
+  // The group secret is a random string
   string secret = 2;
 }

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package lovice.types.v1;
+
+import "lovice/types/v1/encrypted_device_positions.proto";
+
+message EncryptedGroupPositions {
+  string group_id = 1;
+  uint64 hash = 2;
+  EncryptedDevicePositionsList positions = 3;
+}
