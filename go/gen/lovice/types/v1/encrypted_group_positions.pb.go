@@ -22,9 +22,11 @@ const (
 )
 
 type EncryptedGroupPositions struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	GroupId       string                        `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
-	Hash          uint64                        `protobuf:"varint,2,opt,name=hash,proto3" json:"hash,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	GroupId string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	// The hash is a SHA-256 hash of
+	// all position IDs concatenated.
+	Hash          string                        `protobuf:"bytes,2,opt,name=hash,proto3" json:"hash,omitempty"`
 	Positions     *EncryptedDevicePositionsList `protobuf:"bytes,3,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -67,11 +69,11 @@ func (x *EncryptedGroupPositions) GetGroupId() string {
 	return ""
 }
 
-func (x *EncryptedGroupPositions) GetHash() uint64 {
+func (x *EncryptedGroupPositions) GetHash() string {
 	if x != nil {
 		return x.Hash
 	}
-	return 0
+	return ""
 }
 
 func (x *EncryptedGroupPositions) GetPositions() *EncryptedDevicePositionsList {
@@ -88,7 +90,7 @@ const file_lovice_types_v1_encrypted_group_positions_proto_rawDesc = "" +
 	"/lovice/types/v1/encrypted_group_positions.proto\x12\x0flovice.types.v1\x1a0lovice/types/v1/encrypted_device_positions.proto\"\x95\x01\n" +
 	"\x17EncryptedGroupPositions\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x12\n" +
-	"\x04hash\x18\x02 \x01(\x04R\x04hash\x12K\n" +
+	"\x04hash\x18\x02 \x01(\tR\x04hash\x12K\n" +
 	"\tpositions\x18\x03 \x01(\v2-.lovice.types.v1.EncryptedDevicePositionsListR\tpositionsB\xcf\x01\n" +
 	"\x13com.lovice.types.v1B\x1cEncryptedGroupPositionsProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 

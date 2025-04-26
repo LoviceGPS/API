@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/group_positions.proto.
  */
 export const file_lovice_types_v1_group_positions: GenFile = /*@__PURE__*/
-  fileDesc("CiVsb3ZpY2UvdHlwZXMvdjEvZ3JvdXBfcG9zaXRpb25zLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiaQoOR3JvdXBQb3NpdGlvbnMSEAoIZ3JvdXBfaWQYASABKAkSDAoEaGFzaBgCIAEoBBI3Cglwb3NpdGlvbnMYAyABKAsyJC5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25zTGlzdELGAQoTY29tLmxvdmljZS50eXBlcy52MUITR3JvdXBQb3NpdGlvbnNQcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device_positions]);
+  fileDesc("CiVsb3ZpY2UvdHlwZXMvdjEvZ3JvdXBfcG9zaXRpb25zLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiaQoOR3JvdXBQb3NpdGlvbnMSEAoIZ3JvdXBfaWQYASABKAkSDAoEaGFzaBgCIAEoCRI3Cglwb3NpdGlvbnMYAyABKAsyJC5sb3ZpY2UudHlwZXMudjEuRGV2aWNlUG9zaXRpb25zTGlzdELGAQoTY29tLmxvdmljZS50eXBlcy52MUITR3JvdXBQb3NpdGlvbnNQcm90b1ABWjxnaXRsYWIuY29tL2RldmljZS1sb2NhdG9yL2FwaS9nby9nZW4vbG92aWNlL3R5cGVzL3YxO3R5cGVzdjGiAgNMVFiqAg9Mb3ZpY2UuVHlwZXMuVjHKAg9Mb3ZpY2VcVHlwZXNcVjHiAhtMb3ZpY2VcVHlwZXNcVjFcR1BCTWV0YWRhdGHqAhFMb3ZpY2U6OlR5cGVzOjpWMWIGcHJvdG8z", [file_lovice_types_v1_device_positions]);
 
 /**
  * @generated from message lovice.types.v1.GroupPositions
@@ -24,9 +24,12 @@ export type GroupPositions = Message<"lovice.types.v1.GroupPositions"> & {
   groupId: string;
 
   /**
-   * @generated from field: uint64 hash = 2;
+   * The hash is a SHA-256 hash of
+   * all position IDs concatenated.
+   *
+   * @generated from field: string hash = 2;
    */
-  hash: bigint;
+  hash: string;
 
   /**
    * @generated from field: lovice.types.v1.DevicePositionsList positions = 3;

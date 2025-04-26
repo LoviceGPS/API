@@ -6,6 +6,9 @@ import "lovice/types/v1/encrypted_device_positions.proto";
 
 message EncryptedGroupPositions {
   string group_id = 1;
-  uint64 hash = 2;
+
+  // The hash is a SHA-256 hash of
+  // all position IDs concatenated.
+  string hash = 2;
   EncryptedDevicePositionsList positions = 3;
 }

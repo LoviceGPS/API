@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/encrypted_group_positions.proto.
  */
 export const file_lovice_types_v1_encrypted_group_positions: GenFile = /*@__PURE__*/
-  fileDesc("Ci9sb3ZpY2UvdHlwZXMvdjEvZW5jcnlwdGVkX2dyb3VwX3Bvc2l0aW9ucy5wcm90bxIPbG92aWNlLnR5cGVzLnYxInsKF0VuY3J5cHRlZEdyb3VwUG9zaXRpb25zEhAKCGdyb3VwX2lkGAEgASgJEgwKBGhhc2gYAiABKAQSQAoJcG9zaXRpb25zGAMgASgLMi0ubG92aWNlLnR5cGVzLnYxLkVuY3J5cHRlZERldmljZVBvc2l0aW9uc0xpc3RCzwEKE2NvbS5sb3ZpY2UudHlwZXMudjFCHEVuY3J5cHRlZEdyb3VwUG9zaXRpb25zUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw", [file_lovice_types_v1_encrypted_device_positions]);
+  fileDesc("Ci9sb3ZpY2UvdHlwZXMvdjEvZW5jcnlwdGVkX2dyb3VwX3Bvc2l0aW9ucy5wcm90bxIPbG92aWNlLnR5cGVzLnYxInsKF0VuY3J5cHRlZEdyb3VwUG9zaXRpb25zEhAKCGdyb3VwX2lkGAEgASgJEgwKBGhhc2gYAiABKAkSQAoJcG9zaXRpb25zGAMgASgLMi0ubG92aWNlLnR5cGVzLnYxLkVuY3J5cHRlZERldmljZVBvc2l0aW9uc0xpc3RCzwEKE2NvbS5sb3ZpY2UudHlwZXMudjFCHEVuY3J5cHRlZEdyb3VwUG9zaXRpb25zUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw", [file_lovice_types_v1_encrypted_device_positions]);
 
 /**
  * @generated from message lovice.types.v1.EncryptedGroupPositions
@@ -24,9 +24,12 @@ export type EncryptedGroupPositions = Message<"lovice.types.v1.EncryptedGroupPos
   groupId: string;
 
   /**
-   * @generated from field: uint64 hash = 2;
+   * The hash is a SHA-256 hash of
+   * all position IDs concatenated.
+   *
+   * @generated from field: string hash = 2;
    */
-  hash: bigint;
+  hash: string;
 
   /**
    * @generated from field: lovice.types.v1.EncryptedDevicePositionsList positions = 3;

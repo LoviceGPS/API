@@ -22,10 +22,12 @@ const (
 )
 
 type GroupPositions struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	GroupId       string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
-	Hash          uint64                 `protobuf:"varint,2,opt,name=hash,proto3" json:"hash,omitempty"`
-	Positions     *DevicePositionsList   `protobuf:"bytes,3,opt,name=positions,proto3" json:"positions,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	GroupId string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	// The hash is a SHA-256 hash of
+	// all position IDs concatenated.
+	Hash          string               `protobuf:"bytes,2,opt,name=hash,proto3" json:"hash,omitempty"`
+	Positions     *DevicePositionsList `protobuf:"bytes,3,opt,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -67,11 +69,11 @@ func (x *GroupPositions) GetGroupId() string {
 	return ""
 }
 
-func (x *GroupPositions) GetHash() uint64 {
+func (x *GroupPositions) GetHash() string {
 	if x != nil {
 		return x.Hash
 	}
-	return 0
+	return ""
 }
 
 func (x *GroupPositions) GetPositions() *DevicePositionsList {
@@ -88,7 +90,7 @@ const file_lovice_types_v1_group_positions_proto_rawDesc = "" +
 	"%lovice/types/v1/group_positions.proto\x12\x0flovice.types.v1\x1a&lovice/types/v1/device_positions.proto\"\x83\x01\n" +
 	"\x0eGroupPositions\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x12\n" +
-	"\x04hash\x18\x02 \x01(\x04R\x04hash\x12B\n" +
+	"\x04hash\x18\x02 \x01(\tR\x04hash\x12B\n" +
 	"\tpositions\x18\x03 \x01(\v2$.lovice.types.v1.DevicePositionsListR\tpositionsB\xc6\x01\n" +
 	"\x13com.lovice.types.v1B\x13GroupPositionsProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
