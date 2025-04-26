@@ -42,8 +42,23 @@ service PositionsService {
 // The private device ID is defined by the client
 // and can be any kind of identifier, including but
 // not limited to a hash of an internal device ID.
+//
+// It is recommended to be a SHA-256 hash of an internal
+// device ID, as this will improve privacy for the user.
 message RegisterDeviceRequest {
-  types.v1.Device device = 1;
+  // The private device ID is defined by the client
+  // and can be any kind of identifier, including but
+  // not limited to a hash of an internal device ID.
+  //
+  // It is recommended to be a SHA-256 hash of an internal
+  // device ID, as this will improve privacy for the user.
+  string private_device_id = 1;
+
+  // The device data
+  //
+  // The public device ID should match the hashed
+  // private device ID provided in the request.
+  types.v1.Device device = 2;
 }
 
 // Response message for registering a device

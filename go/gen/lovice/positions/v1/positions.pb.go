@@ -31,9 +31,23 @@ const (
 // The private device ID is defined by the client
 // and can be any kind of identifier, including but
 // not limited to a hash of an internal device ID.
+//
+// It is recommended to be a SHA-256 hash of an internal
+// device ID, as this will improve privacy for the user.
 type RegisterDeviceRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Device        *v1.Device             `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The private device ID is defined by the client
+	// and can be any kind of identifier, including but
+	// not limited to a hash of an internal device ID.
+	//
+	// It is recommended to be a SHA-256 hash of an internal
+	// device ID, as this will improve privacy for the user.
+	PrivateDeviceId string `protobuf:"bytes,1,opt,name=private_device_id,json=privateDeviceId,proto3" json:"private_device_id,omitempty"`
+	// The device data
+	//
+	// The public device ID should match the hashed
+	// private device ID provided in the request.
+	Device        *v1.Device `protobuf:"bytes,2,opt,name=device,proto3" json:"device,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -66,6 +80,13 @@ func (x *RegisterDeviceRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use RegisterDeviceRequest.ProtoReflect.Descriptor instead.
 func (*RegisterDeviceRequest) Descriptor() ([]byte, []int) {
 	return file_lovice_positions_v1_positions_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RegisterDeviceRequest) GetPrivateDeviceId() string {
+	if x != nil {
+		return x.PrivateDeviceId
+	}
+	return ""
 }
 
 func (x *RegisterDeviceRequest) GetDevice() *v1.Device {
@@ -644,9 +665,10 @@ var File_lovice_positions_v1_positions_proto protoreflect.FileDescriptor
 
 const file_lovice_positions_v1_positions_proto_rawDesc = "" +
 	"\n" +
-	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a0lovice/types/v1/encrypted_device_positions.proto\x1a/lovice/types/v1/encrypted_group_positions.proto\x1a\x1blovice/types/v1/group.proto\x1a\x1alovice/types/v1/user.proto\"H\n" +
-	"\x15RegisterDeviceRequest\x12/\n" +
-	"\x06device\x18\x01 \x01(\v2\x17.lovice.types.v1.DeviceR\x06device\"B\n" +
+	"#lovice/positions/v1/positions.proto\x12\x13lovice.positions.v1\x1a\x1clovice/types/v1/device.proto\x1a0lovice/types/v1/encrypted_device_positions.proto\x1a/lovice/types/v1/encrypted_group_positions.proto\x1a\x1blovice/types/v1/group.proto\x1a\x1alovice/types/v1/user.proto\"t\n" +
+	"\x15RegisterDeviceRequest\x12*\n" +
+	"\x11private_device_id\x18\x01 \x01(\tR\x0fprivateDeviceId\x12/\n" +
+	"\x06device\x18\x02 \x01(\v2\x17.lovice.types.v1.DeviceR\x06device\"B\n" +
 	"\x16RegisterDeviceResponse\x12(\n" +
 	"\x10public_device_id\x18\x01 \x01(\tR\x0epublicDeviceId\"_\n" +
 	"\x12CreateGroupRequest\x12\x12\n" +
