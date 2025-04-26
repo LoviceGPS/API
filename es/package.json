@@ -3,7 +3,7 @@
   "module": "src/index.ts",
   "main": "dist/index.cjs",
   "types": "dist/index.d.ts",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Lovice API definitions",
   "author": "Lucas Santos <zerowhy.server@protonmail.com>",
   "license": "MIT",
