@@ -10,11 +10,15 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lovice/types/v1/encrypted_position.proto.
  */
 export const file_lovice_types_v1_encrypted_position: GenFile = /*@__PURE__*/
-  fileDesc("Cihsb3ZpY2UvdHlwZXMvdjEvZW5jcnlwdGVkX3Bvc2l0aW9uLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiNwoRRW5jcnlwdGVkUG9zaXRpb24SCgoCaWQYASABKAkSFgoOZW5jcnlwdGVkX2RhdGEYAiABKAxCyQEKE2NvbS5sb3ZpY2UudHlwZXMudjFCFkVuY3J5cHRlZFBvc2l0aW9uUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw");
+  fileDesc("Cihsb3ZpY2UvdHlwZXMvdjEvZW5jcnlwdGVkX3Bvc2l0aW9uLnByb3RvEg9sb3ZpY2UudHlwZXMudjEiRgoRRW5jcnlwdGVkUG9zaXRpb24SCgoCaWQYASABKAkSDQoFbm9uY2UYAiABKAwSFgoOZW5jcnlwdGVkX2RhdGEYAyABKAxCyQEKE2NvbS5sb3ZpY2UudHlwZXMudjFCFkVuY3J5cHRlZFBvc2l0aW9uUHJvdG9QAVo8Z2l0bGFiLmNvbS9kZXZpY2UtbG9jYXRvci9hcGkvZ28vZ2VuL2xvdmljZS90eXBlcy92MTt0eXBlc3YxogIDTFRYqgIPTG92aWNlLlR5cGVzLlYxygIPTG92aWNlXFR5cGVzXFYx4gIbTG92aWNlXFR5cGVzXFYxXEdQQk1ldGFkYXRh6gIRTG92aWNlOjpUeXBlczo6VjFiBnByb3RvMw");
 
 /**
  * encrypted_data contains an encrypted
  * lovice.types.v1.Position type
+ *
+ * Encryption is done using XChaCha20-Poly1305 IETF
+ *
+ * The ID is used as additional data for the encryption.
  *
  * @generated from message lovice.types.v1.EncryptedPosition
  */
@@ -25,7 +29,12 @@ export type EncryptedPosition = Message<"lovice.types.v1.EncryptedPosition"> & {
   id: string;
 
   /**
-   * @generated from field: bytes encrypted_data = 2;
+   * @generated from field: bytes nonce = 2;
+   */
+  nonce: Uint8Array;
+
+  /**
+   * @generated from field: bytes encrypted_data = 3;
    */
   encryptedData: Uint8Array;
 };

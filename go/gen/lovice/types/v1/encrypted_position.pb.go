@@ -23,10 +23,15 @@ const (
 
 // encrypted_data contains an encrypted
 // lovice.types.v1.Position type
+//
+// # Encryption is done using XChaCha20-Poly1305 IETF
+//
+// The ID is used as additional data for the encryption.
 type EncryptedPosition struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	EncryptedData []byte                 `protobuf:"bytes,2,opt,name=encrypted_data,json=encryptedData,proto3" json:"encrypted_data,omitempty"`
+	Nonce         []byte                 `protobuf:"bytes,2,opt,name=nonce,proto3" json:"nonce,omitempty"`
+	EncryptedData []byte                 `protobuf:"bytes,3,opt,name=encrypted_data,json=encryptedData,proto3" json:"encrypted_data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -68,6 +73,13 @@ func (x *EncryptedPosition) GetId() string {
 	return ""
 }
 
+func (x *EncryptedPosition) GetNonce() []byte {
+	if x != nil {
+		return x.Nonce
+	}
+	return nil
+}
+
 func (x *EncryptedPosition) GetEncryptedData() []byte {
 	if x != nil {
 		return x.EncryptedData
@@ -79,10 +91,11 @@ var File_lovice_types_v1_encrypted_position_proto protoreflect.FileDescriptor
 
 const file_lovice_types_v1_encrypted_position_proto_rawDesc = "" +
 	"\n" +
-	"(lovice/types/v1/encrypted_position.proto\x12\x0flovice.types.v1\"J\n" +
+	"(lovice/types/v1/encrypted_position.proto\x12\x0flovice.types.v1\"`\n" +
 	"\x11EncryptedPosition\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
-	"\x0eencrypted_data\x18\x02 \x01(\fR\rencryptedDataB\xc9\x01\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05nonce\x18\x02 \x01(\fR\x05nonce\x12%\n" +
+	"\x0eencrypted_data\x18\x03 \x01(\fR\rencryptedDataB\xc9\x01\n" +
 	"\x13com.lovice.types.v1B\x16EncryptedPositionProtoP\x01Z<gitlab.com/device-locator/api/go/gen/lovice/types/v1;typesv1\xa2\x02\x03LTX\xaa\x02\x0fLovice.Types.V1\xca\x02\x0fLovice\\Types\\V1\xe2\x02\x1bLovice\\Types\\V1\\GPBMetadata\xea\x02\x11Lovice::Types::V1b\x06proto3"
 
 var (
